@@ -14,7 +14,7 @@ import numpy as np
 
 SR = 44100
 B = 'films/nova/'
-DUR = 59.0
+DUR = 60.0
 FRIEND = [  # (start, caption, pieces of the take that make the line, gap between pieces or None for the take's own)
     (0.06, 'A star just exploded. Right there.', [0, 1], 0.0),                       # the hook: a flash-forward to 37.2
     (7.7, "That's Betelgeuse. The red star on Orion's shoulder.", [3, 4], None),

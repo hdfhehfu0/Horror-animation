@@ -59,7 +59,18 @@ ticks = [peak_norm(cut(c2, 0.97, 1.13), -20), peak_norm(cut(c4, 0.27, 0.43), -21
 door = load(D + 'door_1.mp3', 'highpass=f=70')
 latch, creak = peak_norm(cut(door, 0.0, 0.35), -16), peak_norm(cut(door, 1.35, 2.6), -13)
 floor = peak_norm(load(D + 'floor_1.mp3', 'highpass=f=60'), -16)
-snow = load(D + 'snow_1.mp3', 'highpass=f=90'); snow = peak_norm(cut(snow, 0.0, 0.75), -17)
+# snow under a boot: three short crunches cut from the take (0.3 s, so steps never overlap), cleaned (no rumble, no hiss,
+# de-noised), the crackle evened out and its clicks rounded off, then one smooth press-and-ease shape each
+snowRaw = load(D + 'snow_1.mp3', 'highpass=f=120,lowpass=f=5200,afftdn=nf=-42')
+def smooth_step(a, b):
+    seg = cut(snowRaw, a, b); w = int(0.012 * SR)
+    env = np.sqrt(np.convolve(seg ** 2, np.ones(w) / w, 'same')) + 1e-4; k = np.hanning(int(0.04 * SR)); env = np.convolve(env, k / k.sum(), 'same') + 1e-4
+    y = seg / env; r = np.sqrt(np.mean(y ** 2)); y = 2.2 * r * np.tanh(y / (2.2 * r))
+    tt = np.arange(len(seg)) / SR; L = len(seg) / SR
+    shape = (0.5 - 0.5 * np.cos(np.pi * np.minimum(1, tt / 0.028))) * np.exp(-tt / (0.42 * L)) * (0.5 + 0.5 * np.cos(np.pi * np.clip((tt - (L - 0.05)) / 0.05, 0, 1)))
+    return peak_norm((y * shape).astype(np.float32), -18)
+snows = [smooth_step(a, a + 0.3) for a in (0.16, 0.27, 0.36)]
+step = lambda k, pk=1.0: pitch(snows[k % 3], pk * float(rng.uniform(0.96, 1.04)))
 breath = rms_norm(load(D + 'breath_2.mp3', 'highpass=f=150,lowpass=f=6000'), -36)
 fireFar = rms_norm(load(D + 'fire_3.mp3', 'highpass=f=60,lowpass=f=700'), -44)
 
@@ -83,20 +94,18 @@ place(latch, 28.6, -8); place(creak, 28.85, -10, fade_in=0.05, fade_out=0.3)
 place(floor, 29.2, -5, fade_out=0.2); place(floor, 30.0, -6, fade_out=0.2)
 place(creak, 30.95, -12, fade_in=0.05, fade_out=0.3)                             # your hand pushes it a little wider
 # ---- outside: snow under his boots ahead of you, and under yours; then stillness
-for tt in np.arange(29.95, 35.1, 0.64):
-    place(pitch(snow, float(rng.uniform(0.95, 1.1))), float(tt), float(rng.uniform(-10, -8)), fade_out=0.06)
-for tt in np.arange(31.55, 36.0, 0.6):
-    place(pitch(snow, float(rng.uniform(0.9, 1.12))), float(tt), float(rng.uniform(-3, 0)), fade_out=0.06)
+for k, tt in enumerate(np.arange(29.95, 35.1, 0.64)):                         # his, ahead of you: softer
+    place(step(k), float(tt), float(rng.uniform(-10, -9)), fade_in=0.004, fade_out=0.04)
+for k, tt in enumerate(np.arange(31.55, 36.0, 0.6)):                          # yours
+    place(step(k + 1), float(tt), float(rng.uniform(-2, -1)), fade_in=0.004, fade_out=0.04)
 bed(fireFar, 29.0, DUR, 0, fade_in=1.5, fade_out=2.0, env=lambda t: -8 * ramp(t, 32.0, 37.0) - 6 * ramp(t, 52.0, 55.0))
 bed(breath, 31.5, 53.5, 0, fade_in=1.5, fade_out=1.0, env=lambda t: -2 * ramp(t, 41.0, 44.5) - 3 * ramp(t, 48, 53))
 # the flash: you catch your breath
 w2 = int(0.7 * SR); bb = load(D + 'breath_2.mp3', 'highpass=f=150,lowpass=f=6000')
 env = np.convolve(bb ** 2, np.ones(w2) / w2, 'valid'); i0 = int(np.argmax(env)); gasp = peak_norm(bb[i0:i0 + w2], -16)
 place(gasp, ZERO + 0.12, -2, fade_in=0.02, fade_out=0.25)
-for tt in (46.95, 47.6):                                                       # you turn round in the snow
-    place(pitch(snow, 1.25), tt, -8, fade_out=0.05)
-for tt in (50.25, 50.95):                                                      # and back
-    place(pitch(snow, 1.2), tt, -9, fade_out=0.05)
+for k, tt in enumerate((46.95, 47.6, 50.25, 50.95)):                          # you turn round in the snow, and back
+    place(step(k, 1.08), tt, -7, fade_in=0.004, fade_out=0.04)
 
 sfx = 0.3 * np.tanh(sfx / 0.3)                                                   # a gentle limiter on the effects bus
 voice = load(B + 'audio/voice.wav')
