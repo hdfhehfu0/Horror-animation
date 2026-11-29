@@ -217,7 +217,7 @@
     c.fillStyle = '#f2ebe1'; c.fillRect(0, 0, BW, BH);
     c.fillStyle = '#2a2622'; c.font = `800 24px ${SANS}`; c.textAlign = 'center'; c.textBaseline = 'middle';
     if ('letterSpacing' in c) c.letterSpacing = '3px'; c.fillText(`SUPPLIES - ${TL.DAY}`, BW / 2, 110); if ('letterSpacing' in c) c.letterSpacing = '0px';
-    const rows = [['LAMP OIL', 14, 14, 'NIGHTS', '#d9862f'], ['FOOD', 7, 7, 'DAYS', '#e07b39']];
+    const rows = [['LAMP OIL', 14, TL.SUPPLIES[0], 'NIGHTS', '#d9862f'], ['FOOD', 7, TL.SUPPLIES[1], 'DAYS', '#e07b39']];
     rows.forEach(([lab, n, full, unit, col], ri) => {
       const y = 250 + ri * 170;
       c.fillStyle = '#7a736b'; c.font = `800 17px ${SANS}`; c.textAlign = 'left'; c.fillText(lab, 150, y - 62);
@@ -228,7 +228,7 @@
         else { rr(c, x, y - 28, 32, 52, 5, i < full ? col : '#e2d9cc', 3); rr(c, x + 10, y - 38, 12, 10, 2, '#5a5048', 2.5); }
         c.globalAlpha = 1;
       }
-      c.fillStyle = '#2a2622'; c.font = `800 26px ${SANS}`; c.textAlign = 'right'; c.fillText(`${n} ${unit}`, 930, y);
+      c.fillStyle = '#2a2622'; c.font = `800 26px ${SANS}`; c.textAlign = 'right'; c.fillText(`${full} ${unit}`, 930, y);
     });
   };
   S.lampOn = (c, sc, t) => {
@@ -291,6 +291,104 @@
     const a = U.clamp(sc.lt / 0.35);
     c.font = `800 27px ${SANS}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = `rgba(230,40,40,${a})`;
     if ('letterSpacing' in c) c.letterSpacing = '1px'; c.fillText(TL.END, BW / 2, BH * 0.55); if ('letterSpacing' in c) c.letterSpacing = '0px';
+  };
+  /* ---------- Part 2 ---------- */
+  function grayDay(c) { c.fillStyle = grad(c, 0, 330, '#9aa5ae', '#cfd4d6'); c.fillRect(0, 0, BW, 330); }
+  function hand(c, x, y, s, a = 0) {          // your yellow work glove
+    c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s);
+    shape(c, [[-40, 60], [-46, -10], [-30, -30], [30, -30], [44, -6], [40, 60]], '#e8b923', 4);
+    for (let i = 0; i < 4; i++) rr(c, -30 + i * 16, -70, 14, 46, 7, '#e8b923', 3.5);
+    rr(c, 36, -30, 34, 14, 7, '#e8b923', 3.5);
+    shape(c, [[-48, 60], [48, 60], [52, 140], [-52, 140]], '#c99d14', 4);
+    c.restore();
+  }
+  function lantern(c, x, y, s, lit, broken) {
+    c.save(); c.translate(x, y); c.scale(s, s);
+    c.beginPath(); c.arc(0, -78, 26, Math.PI, 0); c.lineWidth = 5; c.strokeStyle = INK; c.stroke();
+    rr(c, -34, -64, 68, 14, 4, '#3a3a3a', 3.5);
+    rr(c, -28, -50, 56, 70, 4, lit ? '#ffd37a' : 'rgba(170,190,200,0.55)', 3.5);
+    if (broken) { c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-20, -44); c.lineTo(-4, -20); c.lineTo(-14, 4); c.moveTo(-4, -20); c.lineTo(14, -34); c.moveTo(6, -6); c.lineTo(20, 10); c.stroke(); c.fillStyle = '#2a2f33'; c.beginPath(); c.moveTo(4, -50); c.lineTo(28, -50); c.lineTo(28, -12); c.closePath(); c.fill(); }
+    rr(c, -38, 20, 76, 16, 4, '#3a3a3a', 3.5);
+    c.restore(); if (lit) glow(c, x, y - 15 * s, 160 * s, '255,200,110', 0.6);
+  }
+  S.rocksMorning = (c, sc, t) => {
+    grayDay(c); sea(c, 330, '#6b8394', '#dbe6ec', t);
+    lighthouse(c, 880, 330, 300, false);
+    rocks(c, [[0, 654], [0, 430], [200, 400], [420, 420], [640, 470], [820, 470], [1080, 500], [1080, 654]], '#575c64');
+    rocks(c, [[260, 560], [380, 490], [540, 510], [600, 600]], '#4b5058', 3);
+    you(c, 230 + 120 * U.easeInOut(sc.k), 520, 0.62, { walk: 1, t });
+    snow(c, t, 40, 0.6); vignette(c, 0.35);
+  };
+  S.lanternFind = (c, sc, t) => {
+    grayDay(c); sea(c, 330, '#6b8394', '#dbe6ec', t);
+    rocks(c, [[0, 654], [0, 360], [300, 330], [560, 380], [800, 350], [1080, 380], [1080, 654]], '#575c64');
+    rocks(c, [[360, 654], [420, 520], [560, 500], [700, 540], [760, 654]], '#4b5058', 3);
+    const up = U.easeInOut(U.smooth(0.25, 0.7, sc.k));
+    lantern(c, 560, 600 - 70 * up, 1.4, false, true);
+    hand(c, 600 + 60 * (1 - up), 660 - 150 * up + 220 * (1 - U.smooth(0, 0.25, sc.k)), 1.3, -0.15);
+    snow(c, t, 40, 0.6); vignette(c, 0.4);
+  };
+  S.radioDay = (c, sc, t) => {
+    room(c, false);
+    rr(c, 80, 300, 940, 26, 3, '#4d3522');
+    const talk = TL.speaking(t, 'tom');
+    radio(c, 560, 220, 0.95, true, 0.3 + 0.7 * talk * (0.6 + 0.4 * Math.sin(t * 23)));
+    you(c, 230, 700, 1.75, { back: true });
+    rr(c, 300, 300, 36, 70, 8, '#2b2b2b', 3); lineP(c, 318, 300, 470, 250, 4, '#2b2b2b');        // the handset in your hand, its cord to the set
+    vignette(c, 0.45);
+  };
+  S.logbook = (c, sc, t) => {
+    c.fillStyle = '#3c2a1d'; c.fillRect(0, 0, BW, BH);
+    c.save(); c.translate(BW / 2, BH / 2 + 10); c.rotate(-0.01);
+    rr(c, -420, -280, 420, 570, 6, '#efe6d2', 3); rr(c, 0, -280, 420, 570, 6, '#efe6d2', 3);
+    lineP(c, 0, -280, 0, 290, 4, '#8a7a60');
+    c.strokeStyle = 'rgba(120,150,190,0.35)'; c.lineWidth = 2; for (let y = -200; y < 270; y += 44) { c.beginPath(); c.moveTo(-390, y); c.lineTo(-30, y); c.stroke(); }
+    c.fillStyle = '#2a2622'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = `700 38px ${HAND}`;
+    c.fillText('Day 11. Calm sea. Oil 31.', -380, -170); c.fillText('Day 12. He is on the', -380, -82);
+    const a8 = U.clamp((t - TL.M.n8) / 0.4), a9 = U.clamp((t - TL.M.n9) / 0.35);
+    c.globalAlpha = 0.25 + 0.75 * a8; c.fillText('rocks again.', -380, -38); c.globalAlpha = 1;
+    if (a9 > 0) { c.globalAlpha = a9; c.fillStyle = '#9c1c1c'; c.font = `700 46px ${HAND}`; c.fillText('Do not let him in.', -380, 60); c.globalAlpha = 1; }
+    // the right page: torn stubs where the rest of the book was
+    const tk = U.clamp((t - TL.M.n10) / 0.5);
+    c.fillStyle = '#3c2a1d'; c.fillRect(40, -282, 384, 574);
+    for (let i = 0; i < 5; i++) { const x = 14 + i * 9; c.fillStyle = i % 2 ? '#e4d9c1' : '#efe6d2'; c.beginPath(); c.moveTo(x, -280); for (let y = -280; y <= 290; y += 22) c.lineTo(x + 10 + 9 * U.hash(i * 31 + y), y); c.lineTo(x, 290); c.closePath(); c.fill(); }
+    if (tk > 0) { c.globalAlpha = tk * 0.85; c.fillStyle = '#efe6d2'; c.font = `800 22px ${SANS}`; c.textAlign = 'center'; c.fillText('PAGES 41 - 96 TORN OUT', 230, 10); c.globalAlpha = 1; }
+    c.restore(); vignette(c, 0.45);
+  };
+  S.beamCloser = (c, sc, t) => {
+    nightSky(c, t); sea(c, 260, '#0d1726', '#46647f', t, true);
+    rocks(c, [[0, 654], [0, 400], [200, 370], [460, 390], [700, 430], [1080, 450], [1080, 654]], '#2a2e36');
+    rocks(c, [[150, 654], [260, 540], [420, 520], [520, 654]], '#23272e', 3);
+    const per = 1.5, pass = Math.floor(sc.lt / per), ph = (sc.lt % per) / per;
+    const bx3 = -200 + ph * 1500;                                                    // the beam sweeps left to right, once a pass
+    c.save(); c.globalCompositeOperation = 'lighter'; const gr = c.createRadialGradient(bx3, 470, 10, bx3, 470, 300); gr.addColorStop(0, 'rgba(255,232,170,0.45)'); gr.addColorStop(1, 'rgba(255,232,170,0)'); c.fillStyle = gr; c.fillRect(0, 250, BW, BH - 250); c.restore();
+    const spots = [[760, 450, 40], [560, 500, 62], [360, 560, 96]], sp = spots[Math.min(2, pass)];
+    const lit = U.clamp(1 - Math.abs(bx3 - sp[0]) / 260);
+    figure(c, sp[0], sp[1], sp[2], 0.5 + 0.5 * lit);
+    snow(c, t, 50, 0.5); vignette(c, 0.6);
+  };
+  S.doorBelow = (c, sc, t) => {
+    c.fillStyle = '#16110c'; c.fillRect(0, 0, BW, BH);
+    for (let i = 0; i < 9; i++) { const y = 80 + i * 40; shape(c, [[60 + i * 30, y], [200 + i * 30, y], [200 + i * 30, y + 14], [60 + i * 30, y + 14]], '#2a2018', 2.5); }   // the stair coming down
+    let shake = 0; for (const k of TL.KNOCKS || []) shake += Math.exp(-Math.pow((t - k) / 0.05, 2)) * 6;
+    rr(c, 520 + shake, 110, 270, 470, 5, '#3a2a1e'); for (const y of [220, 460]) lineP(c, 530 + shake, y, 780 + shake, y, 6, '#121212');
+    circ(c, 755 + shake, 350, 9, '#7d6a2c', 3);
+    const under = 0.6 + 0.4 * Math.sin(t * 9) * Math.sin(t * 3.7);                    // lantern light under the door
+    c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(255,190,100,${0.55 * under})`; c.fillRect(520, 578, 270, 6); c.restore();
+    glow(c, 655, 590, 220, '255,180,90', 0.25 * under);
+    vignette(c, 0.7);
+  };
+  S.windowLook = (c, sc, t) => {
+    c.fillStyle = '#0d0f14'; c.fillRect(0, 0, BW, BH);
+    c.save(); c.beginPath(); c.arc(560, 300, 250, 0, Math.PI * 2); c.clip();            // the round window in the tower
+    nightSky(c, t); sea(c, 250, '#0d1726', '#46647f', t, true);
+    rocks(c, [[300, 560], [380, 420], [560, 400], [760, 430], [820, 560]], '#2a2e36');
+    const wave = Math.sin(t * 2.6) * 0.5;
+    figure(c, 580, 440, 70, 1); c.save(); c.translate(600, 410); c.rotate(wave); glow(c, 18, 30, 60, '255,200,110', 0.5); c.restore();
+    c.restore();
+    c.beginPath(); c.arc(560, 300, 250, 0, Math.PI * 2); c.lineWidth = 26; c.strokeStyle = '#2a2a2e'; c.stroke(); lineP(c, 310, 300, 810, 300, 8, '#2a2a2e'); lineP(c, 560, 50, 560, 550, 8, '#2a2a2e');
+    you(c, 250, 800, 2.1, { back: true });
+    vignette(c, 0.6);
   };
   TL.speaking = (t, who) => { for (const b of TL.blocks) if (b.kind === who && t >= b.t0 && t <= b.t1 - 0.3) return 0.5 + 0.5 * Math.sin(t * 22) * Math.sin(t * 7.3); return 0; };
 
