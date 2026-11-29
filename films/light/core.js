@@ -36,9 +36,8 @@
     1: [[0, 'day'], [M.n2 - 0.25, 'jetty'], [M.tom1 - 0.1, 'tom'], [M.n4 - 0.05, 'boatAway'], [M.n5 - 0.2, 'inside'],
         [M.n7 - 0.1, 'rules'], [M.n14 - 0.2, 'supplies'], [M.n16 - 0.2, 'lampOn'], [M.n17 - 0.15, 'beam'], [M.n18 - 0.15, 'radioRoom'],
         [M.arne1 - 0.1, 'radioClose'], [M.n20 - 0.25, 'rocksFigure'], [M.n22 - 0.45, 'end']],
-    2: [[0, 'day'], [M.n2 - 0.25, 'rocksMorning'], [M.n3 - 0.15, 'lanternFind'], [M.n5 - 0.15, 'radioDay'], [M.n7 - 0.2, 'logbook'],
-        [M.n11 - 0.2, 'supplies'], [M.n13 - 0.2, 'lampOn'], [M.n14 - 0.15, 'beamCloser'], [M.n16 - 0.2, 'doorBelow'],
-        [M.n18 - 0.2, 'windowLook'], [M.n21 - 0.45, 'end']],
+    2: [[0, 'day'], [M.n2 - 0.25, 'rocksMorning'], [M.n2 + 1.2, 'lanternFind'], [M.n3 - 0.15, 'radioDay'], [M.tom1 + 0.9, 'radioDayClose'], [M.n4 - 0.2, 'logbook'],
+        [M.n6 - 1.25, 'lampOn'], [M.n6 - 0.1, 'doorBelow'], [M.door1 - 0.15, 'doorClose'], [M.n7 - 0.2, 'windowLook'], [M.n8 - 0.45, 'end']],
   };
   TL.scenes = SCENES[PART];
   TL.sceneAt = (t) => { let k = 0; while (k + 1 < TL.scenes.length && t >= TL.scenes[k + 1][0]) k++; const s = TL.scenes[k], e = k + 1 < TL.scenes.length ? TL.scenes[k + 1][0] : DUR; return { name: s[1], t0: s[0], t1: e, k: U.clamp((t - s[0]) / (e - s[0])), lt: t - s[0] }; };
@@ -47,7 +46,7 @@
   // the supplies card: [lamp oil nights left, food days left] out of 14 and 7
   TL.SUPPLIES = { 1: [14, 7], 2: [13, 6], 3: [12, 5], 4: [11, 4], 5: [10, 3], 6: [9, 2], 7: [8, 1] }[PART];
   // the three knocks on the door come just before the voice behind it
-  if (M.door1) TL.KNOCKS = [M.door1 - 2.5, M.door1 - 1.7, M.door1 - 0.9];
+  if (M.door1) TL.KNOCKS = [M.door1 - 2.45, M.door1 - 1.6, M.door1 - 0.75];
   TL.chapters = TL.scenes.map(([t, n]) => [t, Math.min(DUR, t + 1), n]);
   g.TL = TL;
 })(window);

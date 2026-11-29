@@ -33,6 +33,16 @@ PARTS = {
         ('gap', 0.75),
         ('n', 22, 23),
     ], tail=2.0),
+    # Part 2 had to be short: the account's free monthly ElevenLabs credits ran out (238 characters of narration were left)
+    2: dict(narr='p2_narr_brian', start=0.3, cues=[
+        ('n', 1, 3),
+        ('gap', 0.45), ('c', 'tom', 'p2_tom_bill_b', 0.0, 4.15, 'Arne? I took him to the mainland myself. Why?'), ('gap', 0.5),
+        ('n', 4, 5),
+        ('gap', 1.3),
+        ('n', 6, 6),
+        ('gap', 2.7), ('c', 'door', 'p2_door_callum_a', 0.0, 4.44, "Keeper. Open the door. It's so cold out here."), ('gap', 0.8),
+        ('n', 7, 8),
+    ], tail=2.2),
 }
 
 def load(path):

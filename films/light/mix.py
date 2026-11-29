@@ -13,7 +13,7 @@ PART = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 NODE = f"""
 global.window = global; global.document = undefined;
 require('./js/core.js'); require('./{B}p{PART}/lines.js'); require('./{B}core.js');
-const T = window.TL; console.log(JSON.stringify({{ dur: T.DURATION, scenes: T.scenes, M: T.M, blocks: T.blocks }}));
+const T = window.TL; console.log(JSON.stringify({{ dur: T.DURATION, scenes: T.scenes, M: T.M, blocks: T.blocks, knocks: T.KNOCKS || [] }}));
 """
 C = json.loads(subprocess.run(['node', '-e', NODE], capture_output=True, check=True, text=True).stdout)
 DUR, M = C['dur'], C['M']
@@ -69,19 +69,45 @@ if PART == 1:
     place(peak_norm(radio[0], -14), on, 0, fi=0.003, fo=0.3)
     bed([rms_norm(radio[1], -34), rms_norm(radio[0], -34)], on + 1.0, scene['radioClose'][1], 0, xf=0.3)
 
+if PART == 2:
+    OUT2, IN2 = {'rocksMorning', 'lanternFind', 'lampOn'}, {'radioDay', 'radioDayClose', 'logbook', 'doorBelow', 'doorClose', 'windowLook'}
+    for a, b, n in SC:
+        if n in OUT2: bed(sea, a, b, 0, fi=0.25, fo=0.3)
+        elif n in IN2: bed(seaIn, a, b, 0, fi=0.3, fo=0.3)
+        elif n == 'end': bed(seaIn, a, b, -6, fi=0.6, fo=1.5)
+        elif n == 'day': bed(seaIn, a, b, -8, fi=0.8, fo=0.3)
+    lan = load(D + 'lantern_1.mp3', 'highpass=f=120')                                  # the broken lantern lifted off the rocks
+    lf = scene['lanternFind']; place(peak_norm(lan[int(0.3 * SR):int(2.2 * SR)], -16), lf[0] + 0.25 * (lf[1] - lf[0]), 0, fi=0.02, fo=0.4)
+    for k, tt in enumerate(np.arange(scene['radioDay'][0] + 0.2, scene['radioDayClose'][1], 1.0)):   # the clock in the radio room
+        place(ticks[k % 2], float(tt), -12, fo=0.02)
+    on = M['tom1'] - 0.55                                                             # the handset keys up, static under Tom
+    place(peak_norm(radio[0][:int(0.5 * SR)], -18), on, 0, fi=0.003, fo=0.2)
+    bed([rms_norm(radio[1], -36), rms_norm(radio[0], -36)], on + 0.2, M['tom1'] + 4.4, 0, xf=0.3, fi=0.1, fo=0.25)
+    kn = load(D + 'knock_4.mp3', 'highpass=f=45'); knock = peak_norm(kn[int(2.68 * SR):int(3.65 * SR)], -6)   # one heavy fist on the door, three times
+    for k, tt in enumerate(C['knocks']): place(pitch(knock, [1.0, 0.97, 1.02][k]), tt - 0.03, 0, fi=0.002, fo=0.3)
+    place(creak, scene['windowLook'][0] + 0.1, -16, fi=0.05, fo=0.3)                   # the floor as you step to the window
+
 sfx = 0.3 * np.tanh(sfx / 0.3)
 vn = load(B + f'audio/p{PART}_voice.wav')
 vc = load(B + f'audio/p{PART}_chars.wav')
 # Arne comes through the radio: band-limited, a little driven, static under him
 arne = np.zeros_like(vc)
 for b0 in C['blocks']:
-    if b0['kind'] == 'arne': s, e = int((b0['t0'] - 0.2) * SR), int((b0['t1'] + 0.2) * SR); arne[s:e] = vc[s:e]; vc[s:e] = 0
+    if b0['kind'] == ('arne' if PART == 1 else 'tom'): s, e = int((b0['t0'] - 0.2) * SR), int((b0['t1'] + 0.2) * SR); arne[s:e] = vc[s:e]; vc[s:e] = 0
 if np.abs(arne).max() > 0:
     open('/tmp/_arne.raw', 'wb').write(arne.astype(np.float32).tobytes())
     arne = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '/tmp/_arne.raw', '-af',
                                           'highpass=f=380,lowpass=f=3000,acrusher=bits=10:mix=0.25,volume=1.25', '-f', 'f32le', '-'],
                                          capture_output=True, check=True).stdout, dtype=np.float32).copy()[:len(vc)]
     arne = np.pad(arne, (0, max(0, len(vc) - len(arne))))
+if PART == 2:                                                                          # the voice behind the door: through thick wood, a little dull
+    door = np.zeros_like(vc)
+    for b0 in C['blocks']:
+        if b0['kind'] == 'door': s, e = int((b0['t0'] - 0.2) * SR), int((b0['t1'] + 0.2) * SR); door[s:e] = vc[s:e]; vc[s:e] = 0
+    open('/tmp/_door.raw', 'wb').write(door.astype(np.float32).tobytes())
+    door = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '/tmp/_door.raw', '-af',
+                                         'lowpass=f=2600,aecho=0.8:0.5:35:0.18,volume=2.3', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, dtype=np.float32).copy()[:len(vc)]
+    vc = vc + np.pad(door, (0, max(0, len(vc) - len(door))))
 voice = (vn + vc + arne) * 1.15
 nv = min(len(voice), len(sfx))
 w = int(0.05 * SR); e = np.sqrt(np.convolve(voice[:nv] ** 2, np.ones(w) / w, 'same'))

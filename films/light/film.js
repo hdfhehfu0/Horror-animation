@@ -323,9 +323,11 @@
     grayDay(c); sea(c, 330, '#6b8394', '#dbe6ec', t);
     rocks(c, [[0, 654], [0, 360], [300, 330], [560, 380], [800, 350], [1080, 380], [1080, 654]], '#575c64');
     rocks(c, [[360, 654], [420, 520], [560, 500], [700, 540], [760, 654]], '#4b5058', 3);
-    const up = U.easeInOut(U.smooth(0.25, 0.7, sc.k));
-    lantern(c, 560, 600 - 70 * up, 1.4, false, true);
-    hand(c, 600 + 60 * (1 - up), 660 - 150 * up + 220 * (1 - U.smooth(0, 0.25, sc.k)), 1.3, -0.15);
+    // your glove comes down from above, takes the ring and lifts the broken lantern out of the rocks
+    const reach = U.easeOut(U.smooth(0, 0.3, sc.k)), up = U.easeInOut(U.smooth(0.35, 0.8, sc.k));
+    const lx = 540, ly = 530 - 110 * up, ls = 2.1, ringY = ly - 104 * ls;
+    lantern(c, lx, ly, ls, false, true);
+    hand(c, lx + 6, ringY - 60 - 330 * (1 - reach), 1.25, Math.PI);
     snow(c, t, 40, 0.6); vignette(c, 0.4);
   };
   S.radioDay = (c, sc, t) => {
@@ -345,11 +347,11 @@
     c.strokeStyle = 'rgba(120,150,190,0.35)'; c.lineWidth = 2; for (let y = -200; y < 270; y += 44) { c.beginPath(); c.moveTo(-390, y); c.lineTo(-30, y); c.stroke(); }
     c.fillStyle = '#2a2622'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = `700 38px ${HAND}`;
     c.fillText('Day 11. Calm sea. Oil 31.', -380, -170); c.fillText('Day 12. He is on the', -380, -82);
-    const a8 = U.clamp((t - TL.M.n8) / 0.4), a9 = U.clamp((t - TL.M.n9) / 0.35);
+    const a8 = U.clamp((t - TL.M.n4 - 1.45) / 0.4), a9 = U.clamp((t - TL.M.n5) / 0.35);
     c.globalAlpha = 0.25 + 0.75 * a8; c.fillText('rocks again.', -380, -38); c.globalAlpha = 1;
     if (a9 > 0) { c.globalAlpha = a9; c.fillStyle = '#9c1c1c'; c.font = `700 46px ${HAND}`; c.fillText('Do not let him in.', -380, 60); c.globalAlpha = 1; }
     // the right page: torn stubs where the rest of the book was
-    const tk = U.clamp((t - TL.M.n10) / 0.5);
+    const tk = U.clamp((t - TL.M.n5 - 0.7) / 0.5);
     c.fillStyle = '#3c2a1d'; c.fillRect(40, -282, 384, 574);
     for (let i = 0; i < 5; i++) { const x = 14 + i * 9; c.fillStyle = i % 2 ? '#e4d9c1' : '#efe6d2'; c.beginPath(); c.moveTo(x, -280); for (let y = -280; y <= 290; y += 22) c.lineTo(x + 10 + 9 * U.hash(i * 31 + y), y); c.lineTo(x, 290); c.closePath(); c.fill(); }
     if (tk > 0) { c.globalAlpha = tk * 0.85; c.fillStyle = '#efe6d2'; c.font = `800 22px ${SANS}`; c.textAlign = 'center'; c.fillText('PAGES 41 - 96 TORN OUT', 230, 10); c.globalAlpha = 1; }
@@ -378,16 +380,39 @@
     glow(c, 655, 590, 220, '255,180,90', 0.25 * under);
     vignette(c, 0.7);
   };
+  S.radioDayClose = (c, sc, t) => {                  // the set close, by day: Tom's voice in the speaker
+    room(c, false);
+    const talk = TL.speaking(t, 'tom');
+    radio(c, 650, 260, 1.25, true, 0.4 + 0.6 * talk * (0.6 + 0.4 * Math.sin(t * 23)));
+    you(c, 290, 700, 1.75, { back: true });
+    c.fillStyle = 'rgba(255,255,255,0.06)'; const r = R(Math.floor(t * 30)); for (let i = 0; i < 90 * talk; i++) c.fillRect(r() * BW, r() * BH, 2, 2);
+    vignette(c, 0.5);
+  };
+  S.doorClose = (c, sc, t) => {                      // low, at the foot of the door: lantern light under it, and two shadows in the light
+    c.fillStyle = '#100c08'; c.fillRect(0, 0, BW, BH);
+    rr(c, 90, -40, 900, 560, 6, '#3a2a1e'); for (const x of [330, 560, 790]) lineP(c, x, -40, x, 520, 5, '#241a12');
+    lineP(c, 90, 330, 990, 330, 8, '#121212'); rr(c, 820, 150, 60, 26, 6, '#7d6a2c', 3);
+    const under = 0.65 + 0.35 * Math.sin(t * 8) * Math.sin(t * 3.1);
+    c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(255,190,100,${0.75 * under})`; c.fillRect(90, 522, 900, 12); c.restore();
+    glow(c, 540, 560, 520, '255,170,80', 0.28 * under);
+    c.fillStyle = '#100c08';                                   // two feet stand just outside, blocking the light
+    c.fillRect(420, 520, 90, 16); c.fillRect(570, 520, 90, 16);
+    shape(c, [[0, 534], [BW, 534], [BW, BH], [0, BH]], '#1d1610', 0);                 // the stone floor inside
+    c.strokeStyle = 'rgba(0,0,0,0.5)'; c.lineWidth = 3; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(i * 200 - 60, BH); c.lineTo(i * 120 + 240, 534); c.stroke(); }
+    vignette(c, 0.65);
+  };
   S.windowLook = (c, sc, t) => {
     c.fillStyle = '#0d0f14'; c.fillRect(0, 0, BW, BH);
     c.save(); c.beginPath(); c.arc(560, 300, 250, 0, Math.PI * 2); c.clip();            // the round window in the tower
     nightSky(c, t); sea(c, 250, '#0d1726', '#46647f', t, true);
     rocks(c, [[300, 560], [380, 420], [560, 400], [760, 430], [820, 560]], '#2a2e36');
-    const wave = Math.sin(t * 2.6) * 0.5;
-    figure(c, 580, 440, 70, 1); c.save(); c.translate(600, 410); c.rotate(wave); glow(c, 18, 30, 60, '255,200,110', 0.5); c.restore();
+    const fx = 590, fy = 470, fh = 120, sw = Math.sin(t * 2.4) * 0.9;                // it waves its lantern, slowly, side to side
+    figure(c, fx, fy, fh, 0);
+    const sx = fx + fh * 0.1, sy = fy - fh * 0.72, lx2 = sx + Math.sin(sw) * fh * 0.55, ly2 = sy - Math.cos(sw) * fh * 0.55;
+    lineP(c, sx, sy, lx2, ly2, fh * 0.06, '#0b0d10'); circ(c, lx2, ly2 - 6, fh * 0.07, '#ffd37a', 0); glow(c, lx2, ly2 - 6, fh * 1.1, '255,200,110', 0.6);
     c.restore();
     c.beginPath(); c.arc(560, 300, 250, 0, Math.PI * 2); c.lineWidth = 26; c.strokeStyle = '#2a2a2e'; c.stroke(); lineP(c, 310, 300, 810, 300, 8, '#2a2a2e'); lineP(c, 560, 50, 560, 550, 8, '#2a2a2e');
-    you(c, 250, 800, 2.1, { back: true });
+    you(c, 80, 800, 2.1, { back: true });
     vignette(c, 0.6);
   };
   TL.speaking = (t, who) => { for (const b of TL.blocks) if (b.kind === who && t >= b.t0 && t <= b.t1 - 0.3) return 0.5 + 0.5 * Math.sin(t * 22) * Math.sin(t * 7.3); return 0; };
