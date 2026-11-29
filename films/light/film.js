@@ -158,9 +158,9 @@
     dawnSky(c); sea(c, 360, '#5d7b8f', '#cfe0ea', t);
     const talk = TL.speaking(t, 'tom');
     c.save(); c.translate(0, Math.sin(t * 1.6) * 4);
-    tom(c, 540, 700, 1.9, talk);
-    shape(c, [[160, 540], [920, 520], [900, 660], [180, 660]], '#2f4c40');            // the gunwale in front of him
-    lineP(c, 168, 556, 914, 536, 4, '#d8d2c4');
+    tom(c, 540, 840, 3.05, talk);                                                     // close: he fills the strip, like the reference's close-ups
+    shape(c, [[60, 560], [1020, 540], [1000, 700], [80, 700]], '#2f4c40');            // the gunwale in front of him
+    lineP(c, 68, 576, 1014, 556, 5, '#d8d2c4');
     c.restore(); snow(c, t, 60, 0.75);
   };
   S.boatAway = (c, sc, t) => {
