@@ -415,6 +415,96 @@
     you(c, 80, 800, 2.1, { back: true });
     vignette(c, 0.6);
   };
+  /* ---------- Part 3 ---------- */
+  function stairs(c, x0, y0, n, wet, t) {           // the stone stair climbing the tower wall, wet steps glinting
+    for (let i = 0; i < n; i++) {
+      const x = x0 + i * 46, y = y0 - i * 52;
+      shape(c, [[x, y], [x + 190, y], [x + 190, y + 18], [x, y + 18]], '#3a3129', 3);
+      c.fillStyle = '#231c16'; c.fillRect(x + 4, y + 18, 182, 34);
+      if (wet && i < wet) {                                                            // a dark wet patch on the tread, with a glint
+        c.fillStyle = 'rgba(20,40,55,0.75)'; c.beginPath(); c.ellipse(x + 95 + 18 * Math.sin(i * 2.1), y + 6, 46, 6, 0, 0, 7); c.fill();
+        const gl = 0.5 + 0.5 * Math.sin(t * 2 + i * 1.3); c.fillStyle = `rgba(200,225,240,${0.25 + 0.35 * gl})`; c.fillRect(x + 80 + 18 * Math.sin(i * 2.1), y + 3, 16, 2);
+      }
+    }
+  }
+  S.doorDawn = (c, sc, t) => {                      // the door at the stair foot, quiet now; grey dawn under it
+    c.fillStyle = '#16110c'; c.fillRect(0, 0, BW, BH);
+    for (let i = 0; i < 9; i++) { const y = 80 + i * 40; shape(c, [[60 + i * 30, y], [200 + i * 30, y], [200 + i * 30, y + 14], [60 + i * 30, y + 14]], '#2a2018', 2.5); }
+    rr(c, 520, 110, 270, 470, 5, '#3a2a1e'); for (const y of [220, 460]) lineP(c, 530, y, 780, y, 6, '#121212'); circ(c, 755, 350, 9, '#7d6a2c', 3);
+    const dawn = U.smooth(0, 1, sc.k);
+    c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(150,175,205,${0.2 + 0.4 * dawn})`; c.fillRect(520, 578, 270, 6); c.restore();
+    glow(c, 655, 590, 240, '150,175,205', 0.1 + 0.2 * dawn);
+    you(c, 300, 820, 1.7, { back: true });                                              // you, from behind, still watching it
+    vignette(c, 0.7);
+  };
+  S.snowOutside = (c, sc, t) => {                   // the door open on the morning: the snow outside smooth and whole
+    c.fillStyle = grad(c, 0, 300, '#a9b3bb', '#d9dde0'); c.fillRect(0, 0, BW, 300);
+    sea(c, 300, '#6b8394', '#dbe6ec', t);
+    shape(c, [[0, 360], [300, 340], [700, 350], [1080, 335], [1080, 654], [0, 654]], '#eef2f4', 0);               // untouched snow, gently drifted
+    c.strokeStyle = 'rgba(160,180,195,0.18)'; c.lineWidth = 2; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(0, 420 + i * 48); c.bezierCurveTo(300, 400 + i * 50, 700, 445 + i * 46, 1080, 410 + i * 52); c.stroke(); }
+    rocks(c, [[820, 350], [880, 300], [990, 290], [1080, 310], [1080, 360]], '#575c64');
+    snow(c, t, 40, 0.6);
+    const open = U.easeInOut(U.smooth(0, 0.35, sc.k));                                  // the door frame, the door swinging in
+    c.fillStyle = '#16110c'; c.fillRect(0, 0, 150, BH); c.fillRect(BW - 150, 0, 150, BH); c.fillRect(0, 0, BW, 40);
+    shape(c, [[150, 40], [150 + 780 * (1 - open), 40 + 30 * open], [150 + 780 * (1 - open), BH - 30 * open], [150, BH]], '#3a2a1e', 4);
+    vignette(c, 0.3);
+  };
+  S.stairsWater = (c, sc, t) => {                   // the puddle at the stair foot, a wet trail climbing; the view tilts up with it
+    const up = U.easeInOut(U.smooth(0.35, 0.95, sc.k)) * 420;
+    c.fillStyle = '#18130f'; c.fillRect(0, 0, BW, BH);
+    c.save(); c.translate(0, up);
+    c.fillStyle = '#211a14'; c.fillRect(0, -600, BW, BH + 600);
+    c.strokeStyle = 'rgba(0,0,0,0.22)'; c.lineWidth = 2; for (let y = -560; y < 430; y += 70) for (let x = (y / 70) % 2 ? 0 : 60; x < BW; x += 120) c.strokeRect(x, y, 120, 70);   // the stone wall
+    c.fillStyle = '#3a3027'; c.fillRect(0, 430, BW, 400); lineP(c, 0, 430, BW, 430, 4);     // the floor
+    stairs(c, 560, 380, 12, 12, t);
+    const pr = 1 + 0.03 * Math.sin(t * 1.3);                                           // the puddle, slowly spreading, catching the light
+    c.fillStyle = 'rgba(30,70,95,0.9)'; c.beginPath(); c.ellipse(470, 495, 300 * pr, 46 * pr, 0, 0, 7); c.fill();
+    c.fillStyle = 'rgba(190,220,240,0.4)'; c.beginPath(); c.ellipse(400, 486, 120, 6, 0, 0, 7); c.fill();
+    const dr = (t * 1.4) % 1; c.fillStyle = `rgba(190,220,240,${1 - dr})`; c.beginPath(); c.ellipse(560, 495, 12 + 50 * dr, 3 + 8 * dr, 0, 0, 7); c.fill();   // a drip landing
+    c.restore(); vignette(c, 0.6);
+  };
+  S.lampRoom = (c, sc, t) => {                      // the lamp room by day: the big lens, the windows all round, one swinging open
+    c.fillStyle = grad(c, 0, BH, '#8c98a2', '#5d6872'); c.fillRect(0, 0, BW, BH);
+    for (let i = 0; i < 5; i++) {                                                     // window panes, the grey sea beyond
+      const x = 40 + i * 205; c.fillStyle = grad(c, 60, 420, '#b9c3ca', '#7c8f9c'); c.fillRect(x, 60, 190, 360);
+      c.fillStyle = 'rgba(80,100,115,0.6)'; c.fillRect(x, 300, 190, 120);
+    }
+    for (let i = 0; i <= 5; i++) lineP(c, 35 + i * 205, 50, 35 + i * 205, 430, 12, '#2b2f33');
+    lineP(c, 30, 55, 1060, 55, 12, '#2b2f33'); lineP(c, 30, 425, 1060, 425, 12, '#2b2f33');
+    const sw = 0.55 + 0.08 * Math.sin(t * 2.1);                                          // the open pane, swinging on its hinge in the wind
+    c.save(); c.translate(860, 60); c.scale(Math.cos(sw * 1.3), 1); c.fillStyle = 'rgba(200,215,225,0.55)'; c.fillRect(0, 0, 190, 360); c.lineWidth = 8; c.strokeStyle = '#2b2f33'; c.strokeRect(0, 0, 190, 360); c.restore();
+    c.fillStyle = '#3c3f44'; c.fillRect(0, 430, BW, 230);                                // the gallery floor
+    rr(c, 400, 170, 280, 330, 140, 'rgba(210,225,230,0.5)', 5);                          // the lens
+    for (let k = 0; k < 6; k++) { c.strokeStyle = 'rgba(255,255,255,0.4)'; c.lineWidth = 3; c.beginPath(); c.moveTo(410, 200 + k * 50); c.lineTo(670, 200 + k * 50); c.stroke(); }
+    rr(c, 440, 495, 200, 40, 6, '#2b2f33', 4);
+    snow(c, t, 60, 0.8, 120);                                                           // snow blowing in through the open pane
+    you(c, 220, 800, 2.0, { back: true });
+    vignette(c, 0.4);
+  };
+  S.frostGlass = (c, sc, t) => {                    // close on the pane: frost, and letters drawn in it from outside
+    c.fillStyle = '#1c2630'; c.fillRect(0, 0, BW, BH);
+    const fr = mkFrost(); c.drawImage(fr, 0, 0);
+    const words = [['KEEPER', (TL.M.n12 || 1e9) - 0.15, 330], ['LET ME IN', (TL.M.n13 || 1e9) - 0.1, 470]];
+    c.save(); c.globalCompositeOperation = 'destination-out';
+    for (const [w, t0, y] of words) {
+      const k = U.clamp((t - t0) / 0.9); if (k <= 0) continue;
+      c.save(); c.beginPath(); c.rect(0, 0, 180 + k * 760, BH); c.clip();                // revealed left to right, as if traced by a finger
+      c.font = `700 150px ${HAND}`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#000'; c.fillText(w, BW / 2, y); c.restore();
+    }
+    c.restore();
+    c.save(); c.globalCompositeOperation = 'destination-over'; c.fillStyle = grad(c, 0, BH, '#0f1a24', '#2b3e4e'); c.fillRect(0, 0, BW, BH); c.restore();   // the grey sea through the letters
+    vignette(c, 0.5);
+  };
+  let frostCanvas = null;
+  function mkFrost() {                               // a frosted pane, built once
+    if (frostCanvas) return frostCanvas;
+    frostCanvas = document.createElement('canvas'); frostCanvas.width = BW; frostCanvas.height = BH; const f = frostCanvas.getContext('2d');
+    f.fillStyle = 'rgba(215,228,236,0.92)'; f.fillRect(0, 0, BW, BH);
+    const r = R(33); f.strokeStyle = 'rgba(255,255,255,0.55)'; f.lineWidth = 1.5;
+    for (let i = 0; i < 260; i++) { let x = r() * BW, y = r() * BH, a = r() * 6.28; f.beginPath(); f.moveTo(x, y); for (let j = 0; j < 6; j++) { a += (r() - 0.5) * 1.2; x += Math.cos(a) * 18; y += Math.sin(a) * 18; f.lineTo(x, y); } f.stroke(); }
+    f.fillStyle = 'rgba(255,255,255,0.5)'; for (let i = 0; i < 2500; i++) f.fillRect(r() * BW, r() * BH, 1.5, 1.5);
+    return frostCanvas;
+  }
   TL.speaking = (t, who) => { for (const b of TL.blocks) if (b.kind === who && t >= b.t0 && t <= b.t1 - 0.3) return 0.5 + 0.5 * Math.sin(t * 22) * Math.sin(t * 7.3); return 0; };
 
   /* ------------------------------ subtitles, labels, the frame ------------------------------ */

@@ -38,11 +38,16 @@
         [M.arne1 - 0.1, 'radioClose'], [M.n20 - 0.25, 'rocksFigure'], [M.n22 - 0.45, 'end']],
     2: [[0, 'day'], [M.n2 - 0.25, 'rocksMorning'], [M.n2 + 1.2, 'lanternFind'], [M.n3 - 0.15, 'radioDay'], [M.tom1 + 0.9, 'radioDayClose'], [M.n4 - 0.2, 'logbook'],
         [M.n6 - 1.25, 'lampOn'], [M.n6 - 0.1, 'doorBelow'], [M.door1 - 0.15, 'doorClose'], [M.n7 - 0.2, 'windowLook'], [M.n8 - 0.45, 'end']],
+    // Part 3 (narration: 1 You don't open the door. 2 At dawn, the knocking stops. 3 Outside, the snow is untouched. 4 No footprints.
+    //  5 But at the foot of the stairs, there is seawater. 6 A trail of it... 7 going up. 8 To the lamp room. 9 You follow it.
+    //  10 The window is open. 11 And written in the frost on the glass... 12 Keeper. 13 Let me in.)
+    3: [[0, 'day'], [M.n2 - 0.25, 'doorDawn'], [M.n3 - 0.2, 'snowOutside'], [M.n5 - 0.2, 'stairsWater'], [M.n9 - 0.2, 'lampRoom'],
+        [M.n11 - 0.2, 'frostGlass'], [(M.n13 || 0) + 2.4, 'end']],
   };
   TL.scenes = SCENES[PART];
   TL.sceneAt = (t) => { let k = 0; while (k + 1 < TL.scenes.length && t >= TL.scenes[k + 1][0]) k++; const s = TL.scenes[k], e = k + 1 < TL.scenes.length ? TL.scenes[k + 1][0] : DUR; return { name: s[1], t0: s[0], t1: e, k: U.clamp((t - s[0]) / (e - s[0])), lt: t - s[0] }; };
   TL.DAY = `DAY ${PART}`;
-  TL.END = { 1: 'WHO IS ON THE ROCKS?', 2: 'WHO IS KNOCKING?' }[PART];
+  TL.END = { 1: 'WHO IS ON THE ROCKS?', 2: 'WHO IS KNOCKING?', 3: 'WHO WAS INSIDE?' }[PART];
   // the supplies card: [lamp oil nights left, food days left] out of 14 and 7
   TL.SUPPLIES = { 1: [14, 7], 2: [13, 6], 3: [12, 5], 4: [11, 4], 5: [10, 3], 6: [9, 2], 7: [8, 1] }[PART];
   // the three knocks on the door come just before the voice behind it
