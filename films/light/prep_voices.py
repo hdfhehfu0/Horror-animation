@@ -15,19 +15,20 @@ import numpy as np
 SR = 44100
 B = 'films/light/'
 PART = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+MIN_GAP = 0.24                                            # the breath between two narrator sentences
 
 # per part: the narration take, its word timings, and the cue sheet.
 #   ('n', i0, i1)              narrator sentences i0..i1 (1-based, inclusive), in order
 #   ('c', who, file, a, b, text)  a character line cut from file [a, b] s
 #   ('gap', s)                 silence
 PARTS = {
-    1: dict(narr='p1_narr_a', start=0.3, cues=[
+    1: dict(narr='p1_narr_brian', start=0.3, cues=[
         ('n', 1, 3),
-        ('gap', 0.45), ('c', 'tom', 'p1_tom_a', 0.0, 3.04, 'Arne left in a hurry. Read his rules.'), ('gap', 0.5),
+        ('gap', 0.45), ('c', 'tom', 'p1_tom_bill', 0.0, 3.32, 'Arne left in a hurry. Read his rules.'), ('gap', 0.5),
         ('n', 4, 18),
-        ('gap', 0.5), ('c', 'arne', 'p1_arne_a', 0.0, 2.08, 'Keeper... are you there?'), ('gap', 0.45),
+        ('gap', 0.5), ('c', 'arne', 'p1_arne_callum', 0.0, 2.02, 'Keeper... are you there?'), ('gap', 0.45),
         ('n', 19, 19),
-        ('gap', 0.55), ('c', 'arne', 'p1_arne_a', 2.6, 6.61, "Please. I'm on the rocks. I can see your light."), ('gap', 0.55),
+        ('gap', 0.55), ('c', 'arne', 'p1_arne_callum', 2.62, 6.5, "Please. I'm on the rocks. I can see your light."), ('gap', 0.55),
         ('n', 20, 21),
         ('gap', 0.75),
         ('n', 22, 23),
@@ -69,13 +70,17 @@ for cue in P['cues']:
     if cue[0] == 'gap': t += cue[1]; continue
     if cue[0] == 'n':
         i0, i1 = cue[1] - 1, cue[2] - 1
-        a0, b0 = S[i0][0], S[i1][1]
-        a = max(0.0, a0 - 0.06); b = b0 + 0.12
-        place_n.append((a, b, t))
-        for k in range(i0, i1 + 1): marks[f'n{k + 1}'] = round(t + S[k][0] - a, 3)
-        for sa, sb, txt in captions(S[i0:i1 + 1]):
-            lines.append([round(t + sa - a, 3), round(t + sb - a, 3), 'narr', txt])
-        t += b - a
+        for cap in captions(S[i0:i1 + 1]):                 # a caption (one or more sentences) at a time
+            ks = [k for k in range(i0, i1 + 1) if S[k][0] >= cap[0] - 1e-6 and S[k][1] <= cap[1] + 1e-6]
+            for j, k in enumerate(ks):
+                a = max(0.0, S[k][0] - 0.06); b = S[k][1] + 0.1
+                if j == 0: cap_t0 = t + S[k][0] - a
+                place_n.append((a, b, t)); marks[f'n{k + 1}'] = round(t + S[k][0] - a, 3)
+                t += b - a
+                if j + 1 < len(ks): t += max(0.0, S[ks[j + 1]][0] - S[k][1] - 0.16)      # inside a caption: the take's own pause
+            lines.append([round(cap_t0, 3), round(t - 0.1, 3), 'narr', cap[2]])
+            if cap is not captions(S[i0:i1 + 1])[-1]: t += MIN_GAP                      # between captions: at least a breath
+        t -= 0.0
     else:
         _, who, f, a, b, txt = cue
         place_c.append((f, a, b, t, who))
