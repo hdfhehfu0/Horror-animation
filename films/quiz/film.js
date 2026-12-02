@@ -27,6 +27,16 @@
     colombia: [2 / 3, (c, w, h) => { c.fillStyle = '#FCD116'; c.fillRect(0, 0, w, h / 2 + 1); c.fillStyle = '#003893'; c.fillRect(0, h / 2, w, h / 4 + 1); c.fillStyle = '#CE1126'; c.fillRect(0, h * 0.75, w, h / 4 + 1); }],
     laos: [2 / 3, (c, w, h) => { hz(c, w, h, ['#CE1126', '#002868', '#002868', '#CE1126']); disc(c, w / 2, h / 2, h * 0.2, '#FFFFFF'); }],
     chad: [2 / 3, (c, w, h) => vt(c, w, h, ['#002664', '#FECB00', '#C60C30'])],
+    italy: [2 / 3, (c, w, h) => vt(c, w, h, ['#009246', '#FFFFFF', '#CE2B37'])],
+    russia: [2 / 3, (c, w, h) => hz(c, w, h, ['#FFFFFF', '#0039A6', '#D52B1E'])],
+    netherlands: [2 / 3, (c, w, h) => hz(c, w, h, ['#AE1C28', '#FFFFFF', '#21468B'])],
+    indonesia: [2 / 3, (c, w, h) => hz(c, w, h, ['#E70011', '#FFFFFF'])],
+    austria: [2 / 3, (c, w, h) => hz(c, w, h, ['#C8102E', '#FFFFFF', '#C8102E'])],
+    hungary: [1 / 2, (c, w, h) => hz(c, w, h, ['#CE2939', '#FFFFFF', '#477050'])],
+    belgium: [13 / 15, (c, w, h) => vt(c, w, h, ['#000000', '#FDDA24', '#EF3340'])],
+    lithuania: [3 / 5, (c, w, h) => hz(c, w, h, ['#FDB913', '#006A44', '#C1272D'])],
+    estonia: [7 / 11, (c, w, h) => hz(c, w, h, ['#0072CE', '#000000', '#FFFFFF'])],
+    ivorycoast: [2 / 3, (c, w, h) => vt(c, w, h, ['#F77F00', '#FFFFFF', '#009E60'])],
   };
   const flagCache = {};
   function flagCanvas(key) {
@@ -132,7 +142,7 @@
       const k = U.backOut(U.clamp(t / 0.35)); header(ctx, t, U.clamp(t / 0.2), 0.6 + 0.4 * k);
       subPill(ctx, U.backOut(U.clamp((t - 0.3) / 0.3)));
       const out = U.easeIn(U.smooth(1.95, 2.2, t));
-      wavingFlag(ctx, 'chad', W / 2 - out * 1100, FY, FW, t, { filter: 'brightness(0) invert(0.16)', alpha: U.clamp((t - 0.15) / 0.3) });
+      wavingFlag(ctx, Q[Q.length - 1].flag, W / 2 - out * 1100, FY, FW, t, { filter: 'brightness(0) invert(0.16)', alpha: U.clamp((t - 0.15) / 0.3) });
       ctx.save(); ctx.globalAlpha = U.clamp((t - 0.3) / 0.3) * (1 - out); text(ctx, '?', W / 2 - out * 1100, FY + 10, `900 300px ${DISP}`, 'rgba(255,255,255,0.92)'); ctx.restore();
       const d = U.backOut(U.clamp((t - 0.7) / 0.3));
       if (d > 0) { ctx.save(); ctx.translate(W / 2, 1380); ctx.scale(d, d); text(ctx, 'ONLY 1% GET 10/10', 0, 0, `900 74px ${DISP}`, GOLD); ctx.restore(); }
@@ -185,7 +195,7 @@
         text(ctx, s, W / 2 - 40, y, `900 50px ${DISP}`, '#fff', { align: 'right' }); text(ctx, lab, W / 2 + 10, y, `900 50px ${DISP}`, col, { align: 'left' });
         ctx.restore();
       });
-      const fa = U.clamp((e - 1.5) / 0.3); ctx.save(); ctx.globalAlpha = fa; text(ctx, 'FOLLOW FOR PART 2', W / 2, 1580, `800 44px ${SANS}`, 'rgba(255,255,255,0.85)', { ls: '3px' }); ctx.restore();
+      const fa = U.clamp((e - 1.5) / 0.3); ctx.save(); ctx.globalAlpha = fa; text(ctx, `FOLLOW FOR PART ${TL.PART + 1}`, W / 2, 1580, `800 44px ${SANS}`, 'rgba(255,255,255,0.85)', { ls: '3px' }); ctx.restore();
     }
     ctx.restore();
   }

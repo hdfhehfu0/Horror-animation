@@ -8,7 +8,8 @@
 (function (g) {
   'use strict';
   const HOOK = 2.2, PER = 4.2, END = 3.8;
-  const Q = [
+  const SETS = {};
+  SETS[1] = [
     { flag: 'japan', name: 'JAPAN', lvl: 0 },
     { flag: 'germany', name: 'GERMANY', lvl: 0 },
     { flag: 'france', name: 'FRANCE', lvl: 0 },
@@ -20,9 +21,22 @@
     { flag: 'laos', name: 'LAOS', lvl: 2 },
     { flag: 'chad', name: 'CHAD', lvl: 3, note: "Not Romania: Chad's blue is darker" },
   ];
+  SETS[2] = [
+    { flag: 'italy', name: 'ITALY', lvl: 0 },
+    { flag: 'russia', name: 'RUSSIA', lvl: 0 },
+    { flag: 'netherlands', name: 'NETHERLANDS', lvl: 0 },
+    { flag: 'indonesia', name: 'INDONESIA', lvl: 1, note: 'Not Poland: Poland is white on top' },
+    { flag: 'austria', name: 'AUSTRIA', lvl: 1 },
+    { flag: 'hungary', name: 'HUNGARY', lvl: 1 },
+    { flag: 'belgium', name: 'BELGIUM', lvl: 2, note: "Not Germany: Belgium's stripes stand up" },
+    { flag: 'lithuania', name: 'LITHUANIA', lvl: 2 },
+    { flag: 'estonia', name: 'ESTONIA', lvl: 2 },
+    { flag: 'ivorycoast', name: 'IVORY COAST', lvl: 3, note: 'Not Ireland: Ireland starts with green' },
+  ];
+  const PART = g.QUIZ_PART || 1, Q = SETS[PART];
   const DUR = +(HOOK + PER * Q.length + END).toFixed(2);
-  const TL = { W: 1080, H: 1920, FPS: 30, DURATION: DUR, TITLE: 'Guess the flag in 3 seconds', SLUG: 'flag-quiz-1', POSTER: HOOK + 1.2 };
-  TL.HOOK = HOOK; TL.PER = PER; TL.END = END; TL.Q = Q;
+  const TL = { W: 1080, H: 1920, FPS: 30, DURATION: DUR, TITLE: 'Guess the flag in 3 seconds', SLUG: `flag-quiz-${PART}`, POSTER: HOOK + 1.2 };
+  TL.PART = PART; TL.HOOK = HOOK; TL.PER = PER; TL.END = END; TL.Q = Q;
   TL.LEVELS = [['EASY', '#22c55e'], ['MEDIUM', '#facc15'], ['HARD', '#f97316'], ['IMPOSSIBLE', '#ef4444']];
   TL.REVEAL = 3.3;                                   // seconds into each flag when the answer shows
   TL.qAt = (t) => { if (t < HOOK) return null; const i = Math.floor((t - HOOK) / PER); return i < Q.length ? { i, lt: t - HOOK - i * PER, q: Q[i] } : null; };
