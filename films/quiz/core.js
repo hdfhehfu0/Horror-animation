@@ -33,6 +33,18 @@
     { flag: 'estonia', name: 'ESTONIA', lvl: 2 },
     { flag: 'ivorycoast', name: 'IVORY COAST', lvl: 3, note: 'Not Ireland: Ireland starts with green' },
   ];
+  SETS[3] = [
+    { flag: 'poland', name: 'POLAND', lvl: 0 },
+    { flag: 'thailand', name: 'THAILAND', lvl: 0 },
+    { flag: 'peru', name: 'PERU', lvl: 0 },
+    { flag: 'bulgaria', name: 'BULGARIA', lvl: 1 },
+    { flag: 'armenia', name: 'ARMENIA', lvl: 1 },
+    { flag: 'luxembourg', name: 'LUXEMBOURG', lvl: 1, note: "Not Netherlands: Luxembourg's blue is lighter" },
+    { flag: 'mali', name: 'MALI', lvl: 2, note: 'Not Guinea: Guinea starts with red' },
+    { flag: 'yemen', name: 'YEMEN', lvl: 2 },
+    { flag: 'sierraleone', name: 'SIERRA LEONE', lvl: 2 },
+    { flag: 'romania', name: 'ROMANIA', lvl: 3, note: "Not Chad: Romania's blue is brighter" },
+  ];
   const PART = g.QUIZ_PART || 1, Q = SETS[PART];
   const DUR = +(HOOK + PER * Q.length + END).toFixed(2);
   const TL = { W: 1080, H: 1920, FPS: 30, DURATION: DUR, TITLE: 'Guess the flag in 3 seconds', SLUG: `flag-quiz-${PART}`, POSTER: HOOK + 1.2 };

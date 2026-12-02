@@ -36,6 +36,16 @@
     belgium: [13 / 15, (c, w, h) => vt(c, w, h, ['#000000', '#FDDA24', '#EF3340'])],
     lithuania: [3 / 5, (c, w, h) => hz(c, w, h, ['#FDB913', '#006A44', '#C1272D'])],
     estonia: [7 / 11, (c, w, h) => hz(c, w, h, ['#0072CE', '#000000', '#FFFFFF'])],
+    poland: [5 / 8, (c, w, h) => hz(c, w, h, ['#FFFFFF', '#DC143C'])],
+    thailand: [2 / 3, (c, w, h) => hz(c, w, h, ['#A51931', '#F4F5F8', '#2D2A4A', '#2D2A4A', '#F4F5F8', '#A51931'])],
+    peru: [2 / 3, (c, w, h) => vt(c, w, h, ['#D91023', '#FFFFFF', '#D91023'])],
+    bulgaria: [3 / 5, (c, w, h) => hz(c, w, h, ['#FFFFFF', '#00966E', '#D62612'])],
+    armenia: [1 / 2, (c, w, h) => hz(c, w, h, ['#D90012', '#0033A0', '#F2A800'])],
+    luxembourg: [3 / 5, (c, w, h) => hz(c, w, h, ['#EF3340', '#FFFFFF', '#00A3E0'])],
+    mali: [2 / 3, (c, w, h) => vt(c, w, h, ['#14B53A', '#FCD116', '#CE1126'])],
+    yemen: [2 / 3, (c, w, h) => hz(c, w, h, ['#CE1126', '#FFFFFF', '#000000'])],
+    sierraleone: [2 / 3, (c, w, h) => hz(c, w, h, ['#1EB53A', '#FFFFFF', '#0072C6'])],
+    romania: [2 / 3, (c, w, h) => vt(c, w, h, ['#002B7F', '#FCD116', '#CE1126'])],
     ivorycoast: [2 / 3, (c, w, h) => vt(c, w, h, ['#F77F00', '#FFFFFF', '#009E60'])],
   };
   const flagCache = {};
