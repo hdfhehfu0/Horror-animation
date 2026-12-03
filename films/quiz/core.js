@@ -45,6 +45,42 @@
     { flag: 'sierraleone', name: 'SIERRA LEONE', lvl: 2 },
     { flag: 'romania', name: 'ROMANIA', lvl: 3, note: "Not Chad: Romania's blue is brighter" },
   ];
+  SETS[4] = [
+    { flag: 'vietnam', name: 'VIETNAM', lvl: 0 },
+    { flag: 'czechia', name: 'CZECHIA', lvl: 0 },
+    { flag: 'chile', name: 'CHILE', lvl: 0 },
+    { flag: 'uae', name: 'UAE', lvl: 1 },
+    { flag: 'latvia', name: 'LATVIA', lvl: 1, note: "Not Austria: Latvia's red is darker" },
+    { flag: 'madagascar', name: 'MADAGASCAR', lvl: 1 },
+    { flag: 'guinea', name: 'GUINEA', lvl: 2, note: "Not Mali: Mali starts with green" },
+    { flag: 'gabon', name: 'GABON', lvl: 2 },
+    { flag: 'mauritius', name: 'MAURITIUS', lvl: 2 },
+    { flag: 'monaco', name: 'MONACO', lvl: 3, note: "Not Indonesia: Monaco's flag is squarer" },
+  ];
+  SETS[5] = [
+    { flag: 'usa', name: 'USA', lvl: 0 },
+    { flag: 'china', name: 'CHINA', lvl: 0 },
+    { flag: 'cuba', name: 'CUBA', lvl: 0 },
+    { flag: 'ghana', name: 'GHANA', lvl: 1 },
+    { flag: 'kuwait', name: 'KUWAIT', lvl: 1 },
+    { flag: 'botswana', name: 'BOTSWANA', lvl: 1 },
+    { flag: 'bahamas', name: 'BAHAMAS', lvl: 2 },
+    { flag: 'gambia', name: 'GAMBIA', lvl: 2 },
+    { flag: 'cameroon', name: 'CAMEROON', lvl: 2 },
+    { flag: 'senegal', name: 'SENEGAL', lvl: 3, note: "Not Cameroon: Senegal's star is green" },
+  ];
+  SETS[6] = [
+    { flag: 'somalia', name: 'SOMALIA', lvl: 0 },
+    { flag: 'myanmar', name: 'MYANMAR', lvl: 0 },
+    { flag: 'panama', name: 'PANAMA', lvl: 0 },
+    { flag: 'burkina', name: 'BURKINA FASO', lvl: 1 },
+    { flag: 'benin', name: 'BENIN', lvl: 1 },
+    { flag: 'sudan', name: 'SUDAN', lvl: 1 },
+    { flag: 'togo', name: 'TOGO', lvl: 2 },
+    { flag: 'guineabissau', name: 'GUINEA-BISSAU', lvl: 2 },
+    { flag: 'liberia', name: 'LIBERIA', lvl: 2, note: "Not USA: Liberia has just one star" },
+    { flag: 'bolivia', name: 'BOLIVIA', lvl: 3, note: "Not Ghana: Ghana has a black star" },
+  ];
   const PART = g.QUIZ_PART || 1, Q = SETS[PART];
   const DUR = +(HOOK + PER * Q.length + END).toFixed(2);
   const TL = { W: 1080, H: 1920, FPS: 30, DURATION: DUR, TITLE: 'Guess the flag in 3 seconds', SLUG: `flag-quiz-${PART}`, POSTER: HOOK + 1.2 };

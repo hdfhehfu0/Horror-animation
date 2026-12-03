@@ -16,6 +16,9 @@
   const hz = (c, w, h, cols) => cols.forEach((col, i) => { c.fillStyle = col; c.fillRect(0, Math.floor(i * h / cols.length), w, Math.ceil(h / cols.length) + 1); });
   const vt = (c, w, h, cols) => cols.forEach((col, i) => { c.fillStyle = col; c.fillRect(Math.floor(i * w / cols.length), 0, Math.ceil(w / cols.length) + 1, h); });
   const disc = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
+  const hzw = (c, w, h, bands) => { const tot = bands.reduce((s, b) => s + b[1], 0); let y = 0; for (const [col, wt] of bands) { c.fillStyle = col; c.fillRect(0, Math.floor(y), w, Math.ceil(h * wt / tot) + 1); y += h * wt / tot; } };
+  const poly = (c, pts, col) => { c.fillStyle = col; c.beginPath(); pts.forEach(([x, y]) => c.lineTo(x, y)); c.closePath(); c.fill(); };
+  const star = (c, x, y, r, col, rot = -Math.PI / 2) => poly(c, Array.from({ length: 10 }, (_, k) => [x + Math.cos(rot + k * Math.PI / 5) * (k % 2 ? r * 0.382 : r), y + Math.sin(rot + k * Math.PI / 5) * (k % 2 ? r * 0.382 : r)]), col);
   const FLAGS = {
     japan: [2 / 3, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); disc(c, w / 2, h / 2, h * 0.3, '#BC002D'); }],
     germany: [3 / 5, (c, w, h) => hz(c, w, h, ['#000000', '#DD0000', '#FFCE00'])],
@@ -46,6 +49,46 @@
     yemen: [2 / 3, (c, w, h) => hz(c, w, h, ['#CE1126', '#FFFFFF', '#000000'])],
     sierraleone: [2 / 3, (c, w, h) => hz(c, w, h, ['#1EB53A', '#FFFFFF', '#0072C6'])],
     romania: [2 / 3, (c, w, h) => vt(c, w, h, ['#002B7F', '#FCD116', '#CE1126'])],
+    vietnam: [2 / 3, (c, w, h) => { c.fillStyle = '#DA251D'; c.fillRect(0, 0, w, h); star(c, w / 2, h / 2, w / 5, '#FFFF00'); }],
+    czechia: [2 / 3, (c, w, h) => { hz(c, w, h, ['#FFFFFF', '#D7141A']); poly(c, [[0, 0], [w / 2, h / 2], [0, h]], '#11457E'); }],
+    chile: [2 / 3, (c, w, h) => { hz(c, w, h, ['#FFFFFF', '#D52B1E']); c.fillStyle = '#0039A6'; c.fillRect(0, 0, h / 2, h / 2); star(c, h / 4, h / 4, h / 8, '#FFFFFF'); }],
+    uae: [1 / 2, (c, w, h) => { hz(c, w, h, ['#00732F', '#FFFFFF', '#000000']); c.fillStyle = '#FF0000'; c.fillRect(0, 0, w / 4, h); }],
+    latvia: [1 / 2, (c, w, h) => hzw(c, w, h, [['#9E3039', 2], ['#FFFFFF', 1], ['#9E3039', 2]])],
+    madagascar: [2 / 3, (c, w, h) => { hz(c, w, h, ['#FC3D32', '#007E3A']); c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w / 3, h); }],
+    guinea: [2 / 3, (c, w, h) => vt(c, w, h, ['#CE1126', '#FCD116', '#009460'])],
+    gabon: [3 / 4, (c, w, h) => hz(c, w, h, ['#009E60', '#FCD116', '#3A75C4'])],
+    mauritius: [2 / 3, (c, w, h) => hz(c, w, h, ['#EA2839', '#1A206D', '#FFD500', '#00A551'])],
+    monaco: [4 / 5, (c, w, h) => hz(c, w, h, ['#CE1126', '#FFFFFF'])],
+    usa: [10 / 19, (c, w, h) => {
+      hz(c, w, h, Array.from({ length: 13 }, (_, i) => (i % 2 ? '#FFFFFF' : '#B22234')));
+      c.fillStyle = '#3C3B6E'; c.fillRect(0, 0, 0.76 * h, h * 7 / 13);
+      for (let r = 0; r < 9; r++) for (let k = 0; k < (r % 2 ? 5 : 6); k++) star(c, (0.063 * (r % 2 ? 2 : 1) + 0.126 * k) * h, 0.054 * (r + 1) * h, 0.0308 * h, '#FFFFFF');
+    }],
+    china: [2 / 3, (c, w, h) => {                       // the official 30 x 20 grid; each small star points at the big one
+      const u = h / 20; c.fillStyle = '#EE1C25'; c.fillRect(0, 0, w, h); star(c, 5 * u, 5 * u, 3 * u, '#FFFF00');
+      for (const [x, y] of [[10, 2], [12, 4], [12, 7], [10, 9]]) star(c, x * u, y * u, u, '#FFFF00', Math.atan2(5 - y, 5 - x));
+    }],
+    cuba: [1 / 2, (c, w, h) => { hz(c, w, h, ['#002A8F', '#FFFFFF', '#002A8F', '#FFFFFF', '#002A8F']); const a = h * Math.sqrt(3) / 2; poly(c, [[0, 0], [a, h / 2], [0, h]], '#CF142B'); star(c, a / 3, h / 2, 0.13 * h, '#FFFFFF'); }],
+    ghana: [2 / 3, (c, w, h) => { hz(c, w, h, ['#CE1126', '#FCD116', '#006B3F']); star(c, w / 2, h / 2 + 0.02 * h, 0.184 * h, '#000000'); }],
+    kuwait: [1 / 2, (c, w, h) => { hz(c, w, h, ['#007A3D', '#FFFFFF', '#CE1126']); poly(c, [[0, 0], [w / 4, h / 3], [w / 4, 2 * h / 3], [0, h]], '#000000'); }],
+    botswana: [2 / 3, (c, w, h) => hzw(c, w, h, [['#75AADB', 9], ['#FFFFFF', 1], ['#000000', 4], ['#FFFFFF', 1], ['#75AADB', 9]])],
+    bahamas: [1 / 2, (c, w, h) => { hz(c, w, h, ['#00778B', '#FFC72C', '#00778B']); poly(c, [[0, 0], [h * Math.sqrt(3) / 2, h / 2], [0, h]], '#000000'); }],
+    gambia: [2 / 3, (c, w, h) => hzw(c, w, h, [['#CE1126', 6], ['#FFFFFF', 1], ['#0C1C8C', 4], ['#FFFFFF', 1], ['#3A7728', 6]])],
+    cameroon: [2 / 3, (c, w, h) => { vt(c, w, h, ['#007A5E', '#CE1126', '#FCD116']); star(c, w / 2, h / 2 + 0.015 * h, 0.17 * h, '#FCD116'); }],
+    senegal: [2 / 3, (c, w, h) => { vt(c, w, h, ['#00853F', '#FDEF42', '#E31B23']); star(c, w / 2, h / 2 + 0.015 * h, 0.17 * h, '#00853F'); }],
+    somalia: [2 / 3, (c, w, h) => { c.fillStyle = '#4189DD'; c.fillRect(0, 0, w, h); star(c, w / 2, h / 2 + 0.02 * h, 0.27 * h, '#FFFFFF'); }],
+    myanmar: [2 / 3, (c, w, h) => { hz(c, w, h, ['#FECB00', '#34B233', '#EA2839']); star(c, w / 2, h / 2 + 0.04 * h, 0.37 * h, '#FFFFFF'); }],
+    panama: [2 / 3, (c, w, h) => {
+      c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, w, h); c.fillStyle = '#D21034'; c.fillRect(w / 2, 0, w / 2, h / 2); c.fillStyle = '#005293'; c.fillRect(0, h / 2, w / 2, h / 2);
+      star(c, w / 4, h / 4, 0.11 * h, '#005293'); star(c, 3 * w / 4, 3 * h / 4, 0.11 * h, '#D21034');
+    }],
+    burkina: [2 / 3, (c, w, h) => { hz(c, w, h, ['#EF2B2D', '#009E49']); star(c, w / 2, h / 2 + 0.02 * h, 0.18 * h, '#FCD116'); }],
+    benin: [2 / 3, (c, w, h) => { hz(c, w, h, ['#FCD116', '#E8112D']); c.fillStyle = '#008751'; c.fillRect(0, 0, 0.4 * w, h); }],
+    sudan: [1 / 2, (c, w, h) => { hz(c, w, h, ['#D21034', '#FFFFFF', '#000000']); poly(c, [[0, 0], [w / 3, h / 2], [0, h]], '#007229'); }],
+    togo: [3 / 5, (c, w, h) => { hz(c, w, h, ['#006A4E', '#FFCE00', '#006A4E', '#FFCE00', '#006A4E']); c.fillStyle = '#D21034'; c.fillRect(0, 0, 0.6 * h, 0.6 * h); star(c, 0.3 * h, 0.31 * h, 0.17 * h, '#FFFFFF'); }],
+    guineabissau: [1 / 2, (c, w, h) => { hz(c, w, h, ['#FCD116', '#009E49']); c.fillStyle = '#CE1126'; c.fillRect(0, 0, w / 3, h); star(c, w / 6, h / 2 + 0.02 * h, 0.17 * h, '#000000'); }],
+    liberia: [10 / 19, (c, w, h) => { hz(c, w, h, Array.from({ length: 11 }, (_, i) => (i % 2 ? '#FFFFFF' : '#BF0A30'))); const s = h * 5 / 11; c.fillStyle = '#002868'; c.fillRect(0, 0, s, s); star(c, s / 2, s / 2 + 0.02 * s, 0.3 * s, '#FFFFFF'); }],
+    bolivia: [2 / 3, (c, w, h) => hz(c, w, h, ['#D52B1E', '#F9E300', '#007934'])],
     ivorycoast: [2 / 3, (c, w, h) => vt(c, w, h, ['#F77F00', '#FFFFFF', '#009E60'])],
   };
   const flagCache = {};
