@@ -81,6 +81,18 @@
     { flag: 'liberia', name: 'LIBERIA', lvl: 2, note: "Not USA: Liberia has just one star" },
     { flag: 'bolivia', name: 'BOLIVIA', lvl: 3, note: "Not Ghana: Ghana has a black star" },
   ];
+  SETS[7] = [
+    { flag: 'qatar', name: 'QATAR', lvl: 0 },
+    { flag: 'seychelles', name: 'SEYCHELLES', lvl: 0 },
+    { flag: 'venezuela', name: 'VENEZUELA', lvl: 0 },
+    { flag: 'honduras', name: 'HONDURAS', lvl: 1 },
+    { flag: 'tanzania', name: 'TANZANIA', lvl: 1 },
+    { flag: 'suriname', name: 'SURINAME', lvl: 1 },
+    { flag: 'bahrain', name: 'BAHRAIN', lvl: 2, note: 'Not Qatar: Bahrain is red, with 5 points' },
+    { flag: 'congo', name: 'CONGO', lvl: 2 },
+    { flag: 'niger', name: 'NIGER', lvl: 2 },
+    { flag: 'costarica', name: 'COSTA RICA', lvl: 3, note: 'Not Thailand: Costa Rica is blue on the outside' },
+  ];
   const PART = g.QUIZ_PART || 1, Q = SETS[PART];
   const DUR = +(HOOK + PER * Q.length + END).toFixed(2);
   const TL = { W: 1080, H: 1920, FPS: 30, DURATION: DUR, TITLE: 'Guess the flag in 3 seconds', SLUG: `flag-quiz-${PART}`, POSTER: HOOK + 1.2 };

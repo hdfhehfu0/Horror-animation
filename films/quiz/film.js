@@ -19,6 +19,9 @@
   const hzw = (c, w, h, bands) => { const tot = bands.reduce((s, b) => s + b[1], 0); let y = 0; for (const [col, wt] of bands) { c.fillStyle = col; c.fillRect(0, Math.floor(y), w, Math.ceil(h * wt / tot) + 1); y += h * wt / tot; } };
   const poly = (c, pts, col) => { c.fillStyle = col; c.beginPath(); pts.forEach(([x, y]) => c.lineTo(x, y)); c.closePath(); c.fill(); };
   const star = (c, x, y, r, col, rot = -Math.PI / 2) => poly(c, Array.from({ length: 10 }, (_, k) => [x + Math.cos(rot + k * Math.PI / 5) * (k % 2 ? r * 0.382 : r), y + Math.sin(rot + k * Math.PI / 5) * (k % 2 ? r * 0.382 : r)]), col);
+  // a white band at the hoist whose edge is n points between x0 and x1 (fractions of the length)
+  const serr = (c, w, h, n, x0, x1) => poly(c, [[0, 0], [x0 * w, 0]].concat(...Array.from({ length: n }, (_, i) => [[x1 * w, (i + 0.5) * h / n], [x0 * w, (i + 1) * h / n]])).concat([[0, h]]), '#FFFFFF');
+  const diag = (c, w, h, lw, col) => { c.save(); c.lineWidth = lw; c.lineCap = 'square'; c.strokeStyle = col; c.beginPath(); c.moveTo(0, h); c.lineTo(w, 0); c.stroke(); c.restore(); };
   const FLAGS = {
     japan: [2 / 3, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); disc(c, w / 2, h / 2, h * 0.3, '#BC002D'); }],
     germany: [3 / 5, (c, w, h) => hz(c, w, h, ['#000000', '#DD0000', '#FFCE00'])],
@@ -89,6 +92,20 @@
     guineabissau: [1 / 2, (c, w, h) => { hz(c, w, h, ['#FCD116', '#009E49']); c.fillStyle = '#CE1126'; c.fillRect(0, 0, w / 3, h); star(c, w / 6, h / 2 + 0.02 * h, 0.17 * h, '#000000'); }],
     liberia: [10 / 19, (c, w, h) => { hz(c, w, h, Array.from({ length: 11 }, (_, i) => (i % 2 ? '#FFFFFF' : '#BF0A30'))); const s = h * 5 / 11; c.fillStyle = '#002868'; c.fillRect(0, 0, s, s); star(c, s / 2, s / 2 + 0.02 * s, 0.3 * s, '#FFFFFF'); }],
     bolivia: [2 / 3, (c, w, h) => hz(c, w, h, ['#D52B1E', '#F9E300', '#007934'])],
+    qatar: [11 / 28, (c, w, h) => { c.fillStyle = '#8A1538'; c.fillRect(0, 0, w, h); serr(c, w, h, 9, 0.24, 0.32); }],
+    bahrain: [3 / 5, (c, w, h) => { c.fillStyle = '#CE1126'; c.fillRect(0, 0, w, h); serr(c, w, h, 5, 0.25, 0.38); }],
+    seychelles: [1 / 2, (c, w, h) => {                   // five bands fanning out from the bottom hoist corner
+      const o = [0, h], pts = [[0, 0], [w / 3, 0], [2 * w / 3, 0], [w, 0], [w, h / 3], [w, 2 * h / 3], [w, h]];
+      poly(c, [o, pts[0], pts[1]], '#003F87'); poly(c, [o, pts[1], pts[2]], '#FCD856'); poly(c, [o, pts[2], pts[3], pts[4]], '#D62828');
+      poly(c, [o, pts[4], pts[5]], '#FFFFFF'); poly(c, [o, pts[5], pts[6]], '#007A3D');
+    }],
+    venezuela: [2 / 3, (c, w, h) => { hz(c, w, h, ['#FFCC00', '#00247D', '#CF142B']); for (let k = 0; k < 8; k++) { const a = (-70 + k * 20) * Math.PI / 180; star(c, w / 2 + Math.sin(a) * 0.32 * h, 0.75 * h - Math.cos(a) * 0.32 * h, 0.04 * h, '#FFFFFF'); } }],
+    honduras: [1 / 2, (c, w, h) => { hz(c, w, h, ['#0073CF', '#FFFFFF', '#0073CF']); for (const [dx, dy] of [[0, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]]) star(c, w / 2 + dx * 0.12 * h, h / 2 + dy * 0.06 * h, 0.035 * h, '#0073CF'); }],
+    tanzania: [2 / 3, (c, w, h) => { poly(c, [[0, 0], [w, 0], [0, h]], '#1EB53A'); poly(c, [[w, 0], [w, h], [0, h]], '#00A3DD'); diag(c, w, h, 0.32 * h, '#FCD116'); diag(c, w, h, 0.22 * h, '#000000'); }],
+    suriname: [2 / 3, (c, w, h) => { hzw(c, w, h, [['#377E3F', 2], ['#FFFFFF', 1], ['#B40A2D', 4], ['#FFFFFF', 1], ['#377E3F', 2]]); star(c, w / 2, h / 2 + 0.02 * h, 0.2 * h, '#ECC81D'); }],
+    congo: [2 / 3, (c, w, h) => { poly(c, [[0, 0], [w, 0], [0, h]], '#009543'); poly(c, [[w, 0], [w, h], [0, h]], '#DC241F'); diag(c, w, h, 0.33 * h, '#FBDE4A'); }],
+    niger: [6 / 7, (c, w, h) => { hz(c, w, h, ['#E05206', '#FFFFFF', '#0DB02B']); disc(c, w / 2, h / 2, 0.125 * h, '#E05206'); }],
+    costarica: [3 / 5, (c, w, h) => hzw(c, w, h, [['#002B7F', 1], ['#FFFFFF', 1], ['#CE1126', 2], ['#FFFFFF', 1], ['#002B7F', 1]])],
     ivorycoast: [2 / 3, (c, w, h) => vt(c, w, h, ['#F77F00', '#FFFFFF', '#009E60'])],
   };
   const flagCache = {};
