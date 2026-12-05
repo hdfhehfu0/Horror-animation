@@ -103,20 +103,20 @@
     box(2, 0.25, 2, '#2f6fd6', -8.5, 1.95, 29.8);
     C.neighbor = person({ x: -8.5, y: 0.3, z: 29.8, ry: 0, shirt: '#ff8c1a', pants: '#1e3a8a', skin: SKIN[2], hat: 'cap', hatCol: '#12d18e' }); sit(C.neighbor);
     C.book = tex(512, 384, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); });
-    const bk = add(new THREE.PlaneGeometry(2.6, 1.95), texMat(C.book), -8.5, 3.24, 31.9); bk.rotation.x = -Math.PI / 2; bk.castShadow = false; C.crayonHand = box(0.18, 0.18, 0.8, '#ff3b3b', 0, -2.1, 0.4, C.neighbor.armR);
+    const bk = add(new THREE.PlaneGeometry(2.6, 1.95), texMat(C.book), -8.5, 3.24, 31.9); bk.rotation.x = -Math.PI / 2; bk.castShadow = false; C.bookPlane = bk; pen(C.neighbor, '#ff3b3b');
     C.star = grp(-8.5, 3.3, 31.9); add(new THREE.OctahedronGeometry(0.7, 0), '#ffd60a', 0, 0, 0, C.star, true); C.star.visible = false;
     C.pizza = grp(-8.5, 3.25, 32.6); cyl(1.2, 1.2, 0.18, '#f4c27a', 0, 0.09, 0, C.pizza); cyl(1.05, 1.05, 0.06, '#d62828', 0, 0.2, 0, C.pizza); const pr = R(8); for (let k = 0; k < 9; k++) { const a = pr() * 6.28, rr = pr() * 0.8; cyl(0.16, 0.16, 0.08, k % 2 ? '#fff3b0' : '#7f1d1d', Math.cos(a) * rr, 0.26, Math.sin(a) * rr, C.pizza, 12); }
     // the bus driver at an easel; the bus he draws (no wheels)
     const ez = grp(5.2, 0.5, 6); box(0.2, 5, 0.2, '#7c4a1e', -1, 2.5, 0, ez); box(0.2, 5, 0.2, '#7c4a1e', 1, 2.5, 0, ez); C.pad = tex(384, 512, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); });
-    const pad = add(new THREE.PlaneGeometry(2.6, 3.4), texMat(C.pad), 0, 4, 0.15, ez); ez.rotation.y = -Math.PI / 2; C.easel = ez;
-    C.driver = person({ x: 7.6, y: 0.5, z: 6, ry: -Math.PI / 2, shirt: '#1d4ed8', pants: '#1e3a8a', skin: SKIN[1], hat: 'cap', hatCol: '#1e40af' }); C.driver.armR.rotation.x = -1.4;
+    const pad = add(new THREE.PlaneGeometry(2.6, 3.4), texMat(C.pad), 0, 4, 0.15, ez); ez.rotation.y = Math.PI / 2; C.easel = ez; C.padPlane = pad; box(2.8, 0.15, 0.3, '#7c4a1e', 0, 2.25, 0.15, ez);
+    C.driver = person({ x: 7.6, y: 0.5, z: 6, ry: -Math.PI / 2, shirt: '#1d4ed8', pants: '#1e3a8a', skin: SKIN[1], hat: 'cap', hatCol: '#1e40af' }); pen(C.driver, '#111827');
     const bus = grp(-1.5, 0, 2); const bt = tex(512, 160, (c, w, h) => { c.fillStyle = '#ffc61a'; c.fillRect(0, 0, w, h); c.fillStyle = '#1f2937'; for (let k = 0; k < 7; k++) c.fillRect(20 + k * 70, 16, 56, 56); c.fillRect(0, 96, w, 12); c.font = '900 34px Montserrat, Arial'; c.textAlign = 'center'; c.fillText('SCHOOL BUS', w / 2, 146); });
     const bm = texMat(bt); add(new THREE.BoxGeometry(4.6, 5, 14), [bm, bm, mat('#ffc61a'), mat('#1f2937'), mat('#ffc61a'), mat('#ffc61a')], 0, 2.5, 0, bus); box(4.4, 2.6, 2.4, '#ffc61a', 0, 1.3, 8.2, bus);
     C.bus = bus; C.sparks = []; const sr = R(12); for (let k = 0; k < 30; k++) C.sparks.push({ b: box(0.18, 0.18, 0.18, '#ffcf3f', 0, -50, 0, null, true), v: [(sr() - 0.5) * 10, 2 + sr() * 6, -4 - sr() * 8], o: [-1.5 + (sr() - 0.5) * 4, 0.3, 2 + (sr() - 0.5) * 12], d: sr() * 0.9 });
     // the mayor at a big canvas on the square; the statue he draws, which walks off its plinth
-    C.mayor = person({ x: 3, y: 0.5, z: -52, ry: -0.5, shirt: '#111827', pants: '#111827', skin: SKIN[3], hat: 'top', hatCol: '#111827', band: '#ffd60a', sash: '#e11d48' }); C.mayor.armR.rotation.x = -1.5;
+    C.mayor = person({ x: 2.2, y: 0.5, z: -52.9, ry: -2.24, shirt: '#111827', pants: '#111827', skin: SKIN[3], hat: 'top', hatCol: '#111827', band: '#ffd60a', sash: '#e11d48' }); pen(C.mayor, '#44403c');
     const cv = grp(0.2, 0.5, -54.5); box(0.25, 6, 0.25, '#7c4a1e', -1.8, 3, 0, cv); box(0.25, 6, 0.25, '#7c4a1e', 1.8, 3, 0, cv); C.canvas = tex(384, 512, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); });
-    add(new THREE.PlaneGeometry(3.4, 4.4), texMat(C.canvas), 0, 4.4, 0.15, cv); cv.rotation.y = 0.9;
+    C.canvasPlane = add(new THREE.PlaneGeometry(3.4, 4.4), texMat(C.canvas), 0, 4.4, 0.15, cv); cv.rotation.y = 0.9; box(3.6, 0.15, 0.3, '#7c4a1e', 0, 2.15, 0.15, cv);
     box(3.4, 2, 3.4, '#d6d3d1', -6, 1.25, -60); C.statue = person({ x: -6, y: 2.25, z: -60, ry: 0.4, stone: true, shirt: '#111', pants: '#111', skin: '#111', hat: 'top' }); C.statue.armR.rotation.x = -2.6;
     // the boy who tells the story
     C.me = person({ x: 0, y: 0.25, z: 40, ry: 0, shirt: '#2f6fd6', pants: '#334155', skin: SKIN[0], hat: 'cap', hatCol: '#ff3b3b' });
@@ -126,6 +126,25 @@
     box(125, 60, 225, '#ff8fab', 0, 40, 30, H); box(128, 30, 120, '#2f6fd6', 0, 60, -10, H);
     C.handShadow = add(new THREE.PlaneGeometry(420, 420), new THREE.MeshBasicMaterial({ map: tex(128, 128, (c) => { const gr = c.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, 128, 128); }), transparent: true, depthWrite: false }), 0, 0.7, 0); C.handShadow.rotation.x = -Math.PI / 2; C.handShadow.castShadow = false;
     C.crumbs = []; const cr = R(30); for (let k = 0; k < 60; k++) C.crumbs.push({ b: box(2 + cr() * 4, 1.5 + cr() * 2, 2 + cr() * 4, k % 3 ? '#ff8fab' : '#9ca3af', 0, -60, 0), x: (cr() - 0.5) * 220, z: 30 + cr() * 70, t: cr() * 3, v: 10 + cr() * 18 });
+  }
+  function pen(c, col) { c.pen = box(0.16, 0.8, 0.16, col, 0, -2.45, 0.05, c.armR); box(0.17, 0.14, 0.17, '#f5f5f4', 0, -2.08, 0.05, c.armR); }
+  const _v = new THREE.Vector3(), _d = new THREE.Vector3(), DOWN = new THREE.Vector3(0, -1, 0);
+  function reach(c, target) {                                    // point the right arm so the pen tip lands on a world point
+    c.p.updateMatrixWorld(true); c.p.worldToLocal(_v.copy(target)); _d.copy(_v).sub(c.armR.position);
+    const L = _d.length(); _d.normalize(); c.armR.quaternion.setFromUnitVectors(DOWN, _d); c.armR.scale.set(1, U.clamp(L / 2.85, 0.75, 1.3), 1);
+  }
+  function rest(c, rx = 0) { c.armR.scale.set(1, 1, 1); c.armR.rotation.set(rx, 0, 0); }
+  function onPaper(plane, cv, px, py) { const pa = plane.geometry.parameters; plane.updateMatrixWorld(true); return plane.localToWorld(_v.set((px / cv.width - 0.5) * pa.width, (0.5 - py / cv.height) * pa.height, 0.02)).clone(); }
+  // segs: [[points, colour, width], ...] drawn in order; returns the pen point (canvas px) or null when not drawing
+  function drawSeq(texr, t, t0, dur, segs) {
+    const cv = texr.userData.cv, c = cv.getContext('2d'), k = U.clamp((t - t0) / dur); c.fillStyle = '#ffffff'; c.fillRect(0, 0, cv.width, cv.height);
+    const len = segs.map(([pts]) => pts.reduce((a, p, i) => a + (i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0)), tot = len.reduce((a, b) => a + b, 0);
+    let left = k * tot, tip = null;
+    segs.forEach(([pts, col, lw], j) => { if (left <= 0) return; const f = Math.min(1, left / len[j]); left -= len[j];
+      let acc = 0, want = f * len[j]; c.strokeStyle = col; c.lineWidth = lw; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); tip = pts[0];
+      for (let i = 1; i < pts.length; i++) { const sl = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (acc + sl >= want) { const u = (want - acc) / sl; tip = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u]; c.lineTo(tip[0], tip[1]); break; } acc += sl; c.lineTo(pts[i][0], pts[i][1]); tip = pts[i]; }
+      c.stroke(); });
+    texr.needsUpdate = true; return t >= t0 && t <= t0 + dur ? tip : null;
   }
   function scribble(texr, t, t0, dur, draw) {                    // draw onto a paper texture, a bit more each frame
     const c = texr.userData.cv.getContext('2d'), k = U.clamp((t - t0) / dur); c.fillStyle = '#ffffff'; c.fillRect(0, 0, c.canvas.width, c.canvas.height); if (k > 0) draw(c, k); texr.needsUpdate = true;
@@ -157,7 +176,7 @@
     pizza: [V(-6.8, 6.4, 37.5), V(-8.5, 3.6, 32.2), V(-7.2, 6, 36.2), V(-8.5, 3.6, 32.2), 46],
     driver: [V(14, 6, 15), V(6, 4.2, 6), V(13, 5.8, 13.5), V(6, 4.2, 6), 52],
     busDrop: [V(-0.5, 6.5, 26), V(-1.5, 3, 2), V(-0.6, 5.8, 23.5), V(-1.5, 2.5, 2), 56],
-    mayorDraw: [V(9, 6.5, -42), V(1, 4.4, -54), V(8, 6.2, -44), V(1, 4.4, -54), 52],
+    mayorDraw: [V(2.6, 6.3, -44), V(1.0, 4.8, -53.8), V(2.3, 6.1, -45.5), V(1.0, 4.8, -53.8), 50],
     statue: [V(-1, 5, -46), V(-6, 4, -60), V(-1.5, 4.6, -47.5), V(-6.5, 3.5, -60), 54],
     wonder: [V(1.2, 3.2, 47), V(0, 6.5, 40), V(1.0, 3.0, 45.5), V(0, 7.2, 40), 48],
     wonder2: [V(0, 40, 60), V(0, 0, 20), V(0, 34, 55), V(0, 0, 25), 56],
@@ -178,22 +197,24 @@
     const dim = U.clamp((t - E.hand) / 1.2) * (far ? 0.4 : 1); key.intensity = 2.6 * (1 - 0.45 * dim); hemi.intensity = 1.35 * (1 - 0.3 * dim);
     const sc = far || sh.name === 'erased' ? 900 : 45; Object.assign(key.shadow.camera, { left: -sc, right: sc, top: sc, bottom: -sc, near: 1, far: far ? 6000 : 300 }); key.shadow.camera.updateProjectionMatrix();
     // the star in the hook, drawn then popping out of the page
-    scribble(C.book, t, 1.7, 0.9, (c, q) => strokes(c, STAR, q, '#ff3b3b', 14));
-    if (t >= E.pizza - 0.9) scribble(C.book, t, E.pizza - 0.9, 0.8, (c, q) => { strokes(c, CIRCLE(256, 192, 140), q, '#d97706', 16); if (q > 0.6) strokes(c, CIRCLE(256, 192, 110), (q - 0.6) / 0.4, '#d62828', 12); });
+    const pzS = E.pizza - 0.9, BUS = TL.shots[4][0] + 0.25, ST = TL.shots[6][0] + 0.2;
+    const tip1 = t < pzS ? drawSeq(C.book, t, 1.7, 0.9, [[STAR, '#ff3b3b', 14]]) : drawSeq(C.book, t, pzS, 0.8, [[CIRCLE(256, 192, 140), '#d97706', 16], [CIRCLE(256, 192, 110), '#d62828', 12]]);
+
     const st = pop(t, E.star, 0.4); C.star.visible = t >= E.star && t < E.pizza - 1.2; C.star.scale.setScalar(st * 1.3); C.star.position.y = 3.3 + U.clamp((t - E.star) / 1.5) * 2.5; C.star.rotation.y = t * 3;
-    C.neighbor.armR.rotation.x = -1.1 + 0.12 * Math.sin(t * 16); C.neighbor.armR.rotation.z = 0.15 * Math.sin(t * 9);
-    if (t > E.pizza + 0.1) { const a = U.clamp((t - E.pizza - 0.1) / 0.25); C.neighbor.armL.rotation.x = C.neighbor.armR.rotation.x = -0.9 - 2.0 * a; }
+    if (tip1) reach(C.neighbor, onPaper(C.bookPlane, C.book.userData.cv, tip1[0], tip1[1])); else rest(C.neighbor, -0.9);
+    if (t > E.pizza + 0.1) { const a = U.clamp((t - E.pizza - 0.1) / 0.25); rest(C.neighbor); C.neighbor.armL.rotation.x = C.neighbor.armR.rotation.x = -0.9 - 2.0 * a; } else C.neighbor.armL.rotation.x = -0.9;
     C.pizza.visible = t >= E.pizza; C.pizza.scale.setScalar(Math.max(0.001, pop(t, E.pizza, 0.35)));
     talk(C.neighbor, false, t);
     // the bus: drawn, appears in the air with no wheels, drops and scrapes
-    scribble(C.pad, t, TL.shots[4][0] + 0.2, 1.4, (c, q) => { strokes(c, [[40, 300], [340, 300], [340, 150], [60, 150], [40, 300]], q, '#d97706', 12); if (q > 0.7) strokes(c, [[80, 180], [140, 180], [200, 180], [260, 180], [320, 180]], (q - 0.7) / 0.3, '#1f2937', 18); });
-    C.driver.armR.rotation.z = 0.2 * Math.sin(t * 12);
+    const tip2 = drawSeq(C.pad, t, BUS, 1.5, [[[[40, 330], [344, 330], [344, 170], [70, 170], [40, 240], [40, 330]], '#d97706', 12], [[[80, 200], [320, 200]], '#1f2937', 18], [[[80, 280], [330, 280]], '#1f2937', 8]]);
+    if (tip2) reach(C.driver, onPaper(C.padPlane, C.pad.userData.cv, tip2[0], tip2[1])); else rest(C.driver, -0.25);
+
     const by = t < E.bus ? 40 : Math.max(0, 9 - 40 * Math.pow(t - E.bus, 2)); C.bus.visible = t >= E.bus; C.bus.position.y = by * (t < E.busHit ? 1 : 0);
     const slide = t > E.busHit ? (1 - Math.exp(-(t - E.busHit) * 1.8)) * 7 : 0; C.bus.position.z = 2 - slide; C.bus.rotation.x = t > E.busHit ? 0.03 * Math.sin((t - E.busHit) * 30) * Math.exp(-(t - E.busHit) * 3) : 0;
     C.sparks.forEach((s) => { const d = t - E.busHit - s.d * 0.6; if (d < 0 || d > 0.7) { s.b.position.y = -50; return; } s.b.position.set(s.o[0] + s.v[0] * d, s.o[1] + s.v[1] * d - 12 * d * d, s.o[2] - slide + s.v[2] * d); });
     // the mayor's statue
-    scribble(C.canvas, t, TL.shots[6][0] + 0.2, 1.6, (c, q) => { strokes(c, [[150, 470], [150, 260], [230, 260], [230, 470]], q, '#57534e', 12); strokes(c, CIRCLE(190, 200, 50, 30), q, '#57534e', 12); strokes(c, [[150, 150], [230, 150], [220, 60], [160, 60], [150, 150]], q, '#111827', 12); });
-    C.mayor.armR.rotation.x = -1.5 + 0.15 * Math.sin(t * 13); C.mayor.head.rotation.y = t > E.statue ? 0.6 : 0;
+    const tip3 = drawSeq(C.canvas, t, ST, 1.8, [[[[150, 150], [230, 150], [220, 60], [160, 60], [150, 150]], '#111827', 12], [CIRCLE(190, 200, 50, 30), '#57534e', 12], [[[150, 470], [150, 260], [230, 260], [230, 470]], '#57534e', 12]]);
+    if (tip3) reach(C.mayor, onPaper(C.canvasPlane, C.canvas.userData.cv, tip3[0], tip3[1])); else rest(C.mayor, -0.2); C.mayor.head.rotation.y = t > E.statue ? 0.6 : 0;
     const sw = U.clamp((t - E.statue) / 1.2); if (t < E.statue) { C.statue.p.position.set(-6, 2.25, -60); walk(C.statue, 0, 0); } else { C.statue.p.position.set(-6 - 7 * sw, 2.25 - 1.75 * U.clamp(sw * 3), -60 + 2 * sw); C.statue.p.rotation.y = -1.2; walk(C.statue, t * 7, 0.55); C.statue.armR.rotation.x = 0; }
     // the boy
     const me = C.me;
