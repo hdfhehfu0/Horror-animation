@@ -84,7 +84,7 @@
     box(5, 0.5, 140, '#e7e5e4', -8.5, 0.25, -10); box(5, 0.5, 140, '#e7e5e4', 8.5, 0.25, -10);
     const cols = ['#ff7ac6', '#5ab8ff', '#ffd23f', '#5ef0b4', '#ff9f43', '#b388ff', '#ff6b6b', '#3ddcff'], r = R(4); let i = 0;
     for (let z = 52; z > -40; z -= 13) for (const sx of [-1, 1]) { const w = 10 + r() * 2, h = 12 + Math.floor(r() * 3) * 4; building(sx * (11 + w / 2), z, w, h, 11, cols[i++ % cols.length]); }
-    for (let z = 46; z > -40; z -= 13) { if (z - 9 > -36) tree(-6.8, z - 9, 0.7); tree(6.8, z - 3, 0.7); }
+    for (let z = 46; z > -40; z -= 13) { if (z - 9 > -36 && z - 9 !== 24) tree(-6.8, z - 9, 0.7); tree(6.8, z - 3, 0.7); }
     box(50, 0.5, 44, '#f5efe6', 0, 0.25, -62);                                                   // the square
     for (let k = 0; k < 8; k++) box(50, 0.02, 0.3, '#e6dccb', 0, 0.51, -82 + k * 5.5);
     const tower = grp(0, 0, -78); C.tower = tower; box(9, 34, 9, '#ffe9c2', 0, 17, 0, tower); box(10, 1, 10, '#ffffff', 0, 30, 0, tower);
@@ -134,13 +134,22 @@
     C.uncle = person({ x: X + 1, y: 0.15, z: -3.2, ry: Math.PI / 2, shirt: '#16a34a', pants: '#334155', skin: SKIN[1], hat: 'chef', apron: true });
     C.uncle.armR.rotation.x = -1.9; box(0.15, 0.15, 1.6, '#cbd5e1', 0, -1.9, 0.7, C.uncle.armR);
     // outside: the house wall with the window, and the nose coming out of it
-    const O = grp(X, 0, 100); box(60, 0.4, 60, '#7ee05a', 0, -0.2, 0, O); box(20, 12, 18, '#ffb6d9', 0, 6, 0, O); box(21, 0.8, 19, '#ff4d4d', 0, 12.4, 0, O);
+    const O = grp(X, 0, 100); box(60, 0.4, 60, '#7ee05a', 0, -0.2, 0, O); box(21, 0.8, 19, '#ff4d4d', 0, 12.4, 0, O);
+    const pk = '#ffb6d9'; box(0.4, 12, 18, pk, -10, 6, 0, O); box(20, 12, 0.4, pk, 0, 6, -9, O); box(20, 12, 0.4, pk, 0, 6, 9, O);
+    box(0.4, 3.1, 18, pk, 10, 1.55, 0, O); box(0.4, 5.9, 18, pk, 10, 9.05, 0, O); box(0.4, 3, 4.3, pk, 10, 4.6, -6.85, O); box(0.4, 3, 10.7, pk, 10, 4.6, 3.65, O);   // the front wall, with the window hole
+    box(19.6, 0.2, 17.6, '#d9a066', 0, 0.1, 0, O); box(0.1, 11.6, 17.6, '#ffe08a', -9.75, 6, 0, O); box(19.6, 11.6, 0.1, '#bdf2ff', 0, 6, -8.75, O); box(19.6, 11.6, 0.1, '#bdf2ff', 0, 6, 8.75, O);
+    box(19.6, 0.1, 17.6, '#fff7e6', 0, 11.9, 0, O).castShadow = false;
+    box(3, 3, 6, '#ff6b6b', -8, 1.5, -6, O); box(3.2, 0.3, 6.2, '#f8fafc', -8, 3.15, -6, O); cyl(0.9, 0.9, 1.2, '#94a3b8', -8, 3.9, -6.5, O);
+    box(0.1, 2.4, 3.4, '#ffd23f', -9.6, 7, -4, O); box(0.1, 1.6, 2.2, '#ff7ac6', -9.6, 7.4, 1, O);
+    const lamp = new THREE.PointLight('#fff1d6', 60, 26, 1.6); lamp.position.set(0, 10, -3); O.add(lamp);
+    C.uncleOut = person({ x: -0.1, y: 0.2, z: -3.2, ry: Math.PI / 2, parent: O, shirt: '#16a34a', pants: '#334155', skin: SKIN[1], hat: 'chef', apron: true });
+    C.uncleOut.armR.rotation.x = -1.9; box(0.15, 0.15, 1.6, '#cbd5e1', 0, -1.9, 0.7, C.uncleOut.armR);
     const fw = grp(10.05, 4.6, -3.2, O); box(0.2, 3.5, 0.25, '#ffffff', 0.05, 0, -1.65, fw); box(0.2, 3.5, 0.25, '#ffffff', 0.05, 0, 1.65, fw); box(0.2, 0.25, 3.55, '#ffffff', 0.05, 1.65, 0, fw); box(0.2, 0.25, 3.55, '#ffffff', 0.05, -1.65, 0, fw);
-    box(0.1, 3.1, 3.1, '#141a24', -0.12, 0, 0, fw);                                                                   // the dark room behind
-    const gm = new THREE.MeshStandardMaterial({ color: '#cfefff', transparent: true, opacity: 0.8, roughness: 0.05, metalness: 0.3, emissive: '#9fdcff', emissiveIntensity: 0.25 });
-    C.pane = add(new THREE.BoxGeometry(0.06, 3.05, 3.05), gm, 0.02, 0, 0, fw); const gl = box(0.07, 0.5, 3.0, '#ffffff', 0.03, 0.6, 0, fw, true); gl.rotation.x = 0.6; C.paneGlint = gl;
+    const gm = new THREE.MeshStandardMaterial({ color: '#d8f2ff', transparent: true, opacity: 0.32, roughness: 0.02, metalness: 0.4, emissive: '#bfe9ff', emissiveIntensity: 0.12 });
+    C.pane = add(new THREE.BoxGeometry(0.06, 3.05, 3.05), gm, 0.02, 0, 0, fw); const glm = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.55 }); const gl = add(new THREE.BoxGeometry(0.07, 0.35, 3.0), glm, 0.04, 0.7, 0, fw); gl.rotation.x = 0.6; gl.castShadow = false; const gl2 = add(new THREE.BoxGeometry(0.07, 0.15, 3.0), glm, 0.04, 0.05, 0, fw); gl2.rotation.x = 0.6; gl2.castShadow = false; C.paneGlint = gl; C.paneGlint2 = gl2;
     C.flash = add(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthWrite: false }), 0.4, 0, 0, fw); C.flash.rotation.y = Math.PI / 2; C.flash.castShadow = false;
-    C.stuck = [[1.2, 1.2, 0.5], [-1.2, 1.25, -0.4], [1.3, -1.2, 0.9], [-1.25, -1.2, -0.7], [0, 1.35, 0.2], [1.35, 0.2, 1.2]].map(([y, z, r]) => { const b = add(new THREE.BoxGeometry(0.05, 0.7, 0.45), gm, 0.03, y, z, fw); b.rotation.x = r; b.visible = false; return b; });
+    const jm = new THREE.MeshStandardMaterial({ color: '#d8f2ff', transparent: true, opacity: 0.6, roughness: 0.02, metalness: 0.4, emissive: '#cfefff', emissiveIntensity: 0.3 });
+    C.stuck = [[1.25, 1.2, 0.5, 0.9], [-1.2, 1.25, -0.4, 0.8], [1.3, -1.2, 0.9, 0.7], [-1.25, -1.2, -0.7, 0.9], [0.1, 1.38, 0.2, 0.6], [1.38, 0.2, 1.2, 0.7], [-1.38, -0.3, 0.4, 0.6], [0.5, -1.38, -0.9, 0.5], [-0.6, 1.4, 1.0, 0.5], [1.4, -0.7, 0.3, 0.55]].map(([y, z, r, s]) => { const b = add(new THREE.BoxGeometry(0.05, s, s * 0.55), jm, 0.03, y, z, fw); b.rotation.x = r; b.visible = false; b.castShadow = false; return b; });
     C.outNose = grp(10.1, 4.5, -3.2, O); const os = add(new THREE.BoxGeometry(1, 0.26, 0.26).translate(0.5, 0, 0), '#b8743e', 0, 0, 0, C.outNose); os.scale.x = 0.01; C.outShaft = os; C.outTip = add(new THREE.SphereGeometry(0.17, 16, 10), '#b8743e', 0, 0, 0, C.outNose);
     C.shards = []; const r = R(5), sm = new THREE.MeshStandardMaterial({ color: '#d6f3ff', transparent: true, opacity: 0.85, roughness: 0.05, metalness: 0.3, emissive: '#bfe9ff', emissiveIntensity: 0.35 });
     for (let k = 0; k < 40; k++) { const b = add(new THREE.BoxGeometry(0.04, 0.15 + r() * 0.5, 0.15 + r() * 0.45), sm, 0, -50, 0, O); C.shards.push({ b, v: [3 + r() * 9, (r() - 0.25) * 6, (r() - 0.5) * 7], o: [10.25, 3.2 + r() * 2.8, -4.6 + r() * 2.8], w: [r() * 14, r() * 14, r() * 14], rest: 0.03 + r() * 0.03 }); }
@@ -186,7 +195,7 @@
     mailNose: [V(mx + 1.7, 5.5, mz + 8.5), V(mx, 5.0, mz), V(mx + 1.6, 5.5, mz + 7.8), V(mx, 5.0, mz), 44],
     mailboxes: [V(-2.5, 7.5, 34), V(mx, 4.2, 22), V(-3, 7, 32), V(mx, 4.2, 24), 60],
     kitchen: [V(207, 5.8, 6), V(201, 5, -3.2), V(206, 5.6, 4.5), V(201, 5.1, -3.2), 52],
-    window: [V(228, 3.5, 112), V(209, 5.5, 97), V(226, 3.8, 110), V(212, 5.5, 97), 58],
+    window: [V(226.5, 5.3, 98.4), V(210, 4.8, 96.8), V(222.5, 5.1, 97.8), V(210, 4.8, 96.8), 50],
     barber: [V(401.4, 6.4, 12), V(401.3, 4.6, -2.3), V(401.4, 6.2, 10), V(401.3, 4.8, -2.3), 50],
     bus: [V(-9, 15, 30), V(0, 3, 2), V(-9, 14, 27), V(0, 3, 1), 60],
     morning: [V(0, 2.6, 36), V(0, 7, -10), V(0, 3.4, 26), V(0, 7, -20), 64],
@@ -222,9 +231,9 @@
     C.steam.forEach((s, i) => { const ph = ((t * 0.6 + i / 5) % 1); s.position.y = 5 + ph * 3; s.scale.setScalar(0.6 + ph); s.material.opacity = 1; });
     talk(C.uncle, TL.speaking(t, 4), t); const ul = lieLen(t, L.uncle, 13, 1.1, L.morning); setNose(C.uncle, ul);
     const thru = U.clamp(ul - 8.3); C.glass.visible = !(t > L.uncle && t < L.morning && ul > 8.3);
-    const outL = Math.max(0, ul - 9.2); C.outShaft.scale.x = Math.max(0.01, outL); C.outTip.position.x = outL; C.outNose.visible = outL > 0.05;
+    C.outNose.visible = false; setNose(C.uncleOut, ul); talk(C.uncleOut, TL.speaking(t, 4), t);
     const tb = L.shatter, broke = t >= tb && t < L.morning;
-    C.pane.visible = C.paneGlint.visible = !broke; C.stuck.forEach((b) => { b.visible = broke; }); C.flash.material.opacity = t >= tb && t < tb + 0.18 ? 0.75 * (1 - (t - tb) / 0.18) : 0;
+    C.pane.visible = C.paneGlint.visible = C.paneGlint2.visible = !broke; C.pane.castShadow = false; C.stuck.forEach((b) => { b.visible = broke; }); C.flash.material.opacity = t >= tb && t < tb + 0.18 ? 0.75 * (1 - (t - tb) / 0.18) : 0;
     C.shards.forEach((s) => { const d = t - tb; if (!broke) { s.b.position.y = -50; return; }
       let y = s.o[1] + s.v[1] * d - 9.8 * d * d, landed = y <= s.rest; const dl = landed ? Math.max(0, (s.v[1] + Math.sqrt(s.v[1] * s.v[1] + 19.6 * (s.o[1] - s.rest))) / 9.8) : d;
       s.b.position.set(s.o[0] + s.v[0] * dl, landed ? s.rest : y, s.o[2] + s.v[2] * dl); s.b.rotation.set(landed ? 0 : s.w[0] * d, s.w[1] * dl, landed ? Math.PI / 2 : s.w[2] * d); });
