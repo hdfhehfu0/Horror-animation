@@ -105,7 +105,7 @@
     C.book = tex(512, 384, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); });
     const bk = add(new THREE.PlaneGeometry(2.6, 1.95), texMat(C.book), -8.5, 3.24, 31.9); bk.rotation.x = -Math.PI / 2; bk.castShadow = false; C.bookPlane = bk; pen(C.neighbor, '#ff3b3b');
     C.star = grp(-8.5, 3.3, 31.9); add(new THREE.OctahedronGeometry(0.7, 0), '#ffd60a', 0, 0, 0, C.star, true); C.star.visible = false;
-    C.pizza = grp(-8.5, 3.25, 32.6); cyl(1.2, 1.2, 0.18, '#f4c27a', 0, 0.09, 0, C.pizza); cyl(1.05, 1.05, 0.06, '#d62828', 0, 0.2, 0, C.pizza); const pr = R(8); for (let k = 0; k < 9; k++) { const a = pr() * 6.28, rr = pr() * 0.8; cyl(0.16, 0.16, 0.08, k % 2 ? '#fff3b0' : '#7f1d1d', Math.cos(a) * rr, 0.26, Math.sin(a) * rr, C.pizza, 12); }
+    C.pizza = grp(-8.5, 3.3, 31.9); cyl(1.2, 1.2, 0.18, '#f4c27a', 0, 0.09, 0, C.pizza); cyl(1.05, 1.05, 0.06, '#d62828', 0, 0.2, 0, C.pizza); const pr = R(8); for (let k = 0; k < 9; k++) { const a = pr() * 6.28, rr = pr() * 0.8; cyl(0.16, 0.16, 0.08, k % 2 ? '#fff3b0' : '#7f1d1d', Math.cos(a) * rr, 0.26, Math.sin(a) * rr, C.pizza, 12); }
     // the bus driver at an easel; the bus he draws (no wheels)
     const ez = grp(5.2, 0.5, 6); box(0.2, 5, 0.2, '#7c4a1e', -1, 2.5, 0, ez); box(0.2, 5, 0.2, '#7c4a1e', 1, 2.5, 0, ez); C.pad = tex(384, 512, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); });
     const pad = add(new THREE.PlaneGeometry(2.6, 3.4), texMat(C.pad), 0, 4, 0.15, ez); ez.rotation.y = Math.PI / 2; C.easel = ez; C.padPlane = pad; box(2.8, 0.15, 0.3, '#7c4a1e', 0, 2.25, 0.15, ez);
@@ -121,11 +121,11 @@
     // the boy who tells the story
     C.me = person({ x: 0, y: 0.25, z: 40, ry: 0, shirt: '#2f6fd6', pants: '#334155', skin: SKIN[0], hat: 'cap', hatCol: '#ff3b3b' });
     // the hand and its eraser, high above for now; the shadow it throws
-    const H = grp(0, 2000, 160); C.hand = H; const sk = '#f1c27d';
+    const H = grp(0, 2000, 160); C.hand = H; H.rotation.y = Math.PI / 2; const sk = '#f1c27d';
     box(170, 60, 150, sk, 0, 120, 0, H); for (let k = 0; k < 4; k++) box(34, 46, 110, sk, -60 + k * 40, 160, 100, H); box(40, 46, 100, sk, 110, 120, -30, H);
     box(125, 60, 225, '#ff8fab', 0, 40, 30, H); box(128, 30, 120, '#2f6fd6', 0, 60, -10, H);
     C.handShadow = add(new THREE.PlaneGeometry(420, 420), new THREE.MeshBasicMaterial({ map: tex(128, 128, (c) => { const gr = c.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, 128, 128); }), transparent: true, depthWrite: false }), 0, 0.7, 0); C.handShadow.rotation.x = -Math.PI / 2; C.handShadow.castShadow = false;
-    C.crumbs = []; const cr = R(30); for (let k = 0; k < 60; k++) C.crumbs.push({ b: box(2 + cr() * 4, 1.5 + cr() * 2, 2 + cr() * 4, k % 3 ? '#ff8fab' : '#9ca3af', 0, -60, 0), x: (cr() - 0.5) * 220, z: 30 + cr() * 70, t: cr() * 3, v: 10 + cr() * 18 });
+    C.crumbs = []; const cr = R(30); for (let k = 0; k < 60; k++) C.crumbs.push({ b: box(2 + cr() * 4, 1.5 + cr() * 2, 2 + cr() * 4, k % 3 ? '#ff8fab' : '#9ca3af', 0, -60, 0), x: (cr() - 0.5) * 220, z: 5 + cr() * 50, t: cr() * 3, v: 10 + cr() * 18 });
   }
   function pen(c, col) { c.pen = box(0.16, 0.8, 0.16, col, 0, -2.45, 0.05, c.armR); box(0.17, 0.14, 0.17, '#f5f5f4', 0, -2.08, 0.05, c.armR); }
   const _v = new THREE.Vector3(), _d = new THREE.Vector3(), DOWN = new THREE.Vector3(0, -1, 0);
@@ -198,12 +198,12 @@
     const sc = far || sh.name === 'erased' ? 900 : 45; Object.assign(key.shadow.camera, { left: -sc, right: sc, top: sc, bottom: -sc, near: 1, far: far ? 6000 : 300 }); key.shadow.camera.updateProjectionMatrix();
     // the star in the hook, drawn then popping out of the page
     const pzS = E.pizza - 0.9, BUS = TL.shots[4][0] + 0.25, ST = TL.shots[6][0] + 0.2;
-    const tip1 = t < pzS ? drawSeq(C.book, t, 1.7, 0.9, [[STAR, '#ff3b3b', 14]]) : drawSeq(C.book, t, pzS, 0.8, [[CIRCLE(256, 192, 140), '#d97706', 16], [CIRCLE(256, 192, 110), '#d62828', 12]]);
+    const tip1 = t < pzS ? drawSeq(C.book, t, 1.7, 0.9, [[STAR, '#ff3b3b', 14]]) : t >= E.pizza ? drawSeq(C.book, t, 1e9, 1, []) : drawSeq(C.book, t, pzS, 0.8, [[CIRCLE(256, 192, 140), '#d97706', 16], [CIRCLE(256, 192, 110), '#d62828', 12]]);
 
     const st = pop(t, E.star, 0.4); C.star.visible = t >= E.star && t < E.pizza - 1.2; C.star.scale.setScalar(st * 1.3); C.star.position.y = 3.3 + U.clamp((t - E.star) / 1.5) * 2.5; C.star.rotation.y = t * 3;
     if (tip1) reach(C.neighbor, onPaper(C.bookPlane, C.book.userData.cv, tip1[0], tip1[1])); else rest(C.neighbor, -0.9);
     if (t > E.pizza + 0.1) { const a = U.clamp((t - E.pizza - 0.1) / 0.25); rest(C.neighbor); C.neighbor.armL.rotation.x = C.neighbor.armR.rotation.x = -0.9 - 2.0 * a; } else C.neighbor.armL.rotation.x = -0.9;
-    C.pizza.visible = t >= E.pizza; C.pizza.scale.setScalar(Math.max(0.001, pop(t, E.pizza, 0.35)));
+    C.pizza.visible = t >= E.pizza; { const g2 = U.easeOut(U.clamp((t - E.pizza) / 0.3)); C.pizza.scale.set(0.62 * g2 + 0.001, 0.62 * Math.max(0.15, g2), 0.62 * g2 + 0.001); }
     talk(C.neighbor, false, t);
     // the bus: drawn, appears in the air with no wheels, drops and scrapes
     const tip2 = drawSeq(C.pad, t, BUS, 1.5, [[[[40, 330], [344, 330], [344, 170], [70, 170], [40, 240], [40, 330]], '#d97706', 12], [[[80, 200], [320, 200]], '#1f2937', 18], [[[80, 280], [330, 280]], '#1f2937', 8]]);
@@ -226,11 +226,11 @@
     // the hand: its shadow sweeps the town, then it comes down with the eraser and rubs the near edge of town out
     const hs = U.clamp((t - E.hand) / 4); C.handShadow.position.set(-160 + 320 * hs, 0.7, 30 + 40 * Math.sin(hs * 3)); C.handShadow.visible = t > E.hand && !far;
     const down = U.clamp((t - (E.erase - 1.6)) / 1.6), rub = t > E.erase ? Math.sin((t - E.erase) * 7) : 0;
-    const eraseZ = t > E.erase ? Math.max(24, 100 - (t - E.erase) * 22) : 1e9;                          // everything nearer than this is rubbed out
-    C.hand.position.set(rub * 70, 2000 - 2008 * U.easeOut(down), (t > E.erase ? eraseZ : 100) - 30);
+    const eraseZ = t > E.erase ? Math.max(18, 60 - (t - E.erase) * 13) : 1e9;                          // everything nearer than this is rubbed out
+    C.hand.position.set(-30 + rub * 60, 2000 - 2008 * U.easeOut(down), (t > E.erase ? eraseZ : 60) - 10);
     for (const it of ERASABLE) { const gone = U.clamp((it.z + 6 - eraseZ) / 6); it.o.visible = gone < 1; it.o.scale.set(1, 1 - gone, 1); }
     C.pencil.visible = true;
-    C.crumbs.forEach((c) => { const d = t - E.erase - c.t; if (d < 0) { c.b.position.y = -60; return; } c.b.position.set(c.x + rub * 30, Math.max(0.5, 40 - c.v * d), c.z - (t - E.erase) * 8); });
+    C.crumbs.forEach((c) => { const d = t - E.erase - c.t; if (d < 0) { c.b.position.y = -60; return; } c.b.position.set(c.x + rub * 30, Math.max(0.5, 40 - c.v * d), c.z - (t - E.erase) * 4); });
     // camera: always moving
     const cm = CAM[sh.name]; camera.fov = cm[4]; camera.updateProjectionMatrix();
     const pk = sh.name === 'pullback' ? U.easeIn(sh.k) : k;
