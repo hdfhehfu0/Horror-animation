@@ -15,6 +15,7 @@
     [s(13) - 0.3, 'approach'], [s(14) - 0.2, 'ask'], [s(15) - 0.25, 'ofcourse'], [e(15) + 0.3, 'tower'], [s(16) + 1.2, 'aftermath']];
   TL.shotAt = (t) => { let k = 0; while (k + 1 < TL.shots.length && t >= TL.shots[k + 1][0]) k++; const a = TL.shots[k][0], b = k + 1 < TL.shots.length ? TL.shots[k + 1][0] : DUR; return { name: TL.shots[k][1], t0: a, t1: b, k: Math.min(1, Math.max(0, (t - a) / (b - a))), lt: t - a }; };
   TL.LIE = { hook: wt(1, 'grows'), mail: s(3) + 0.05, uncle: s(5) + 0.05, barber: s(7) + 0.05, mayor: e(15) + 0.15, morning: s(8) - 0.25 };
+  { const ease = (k) => (k >= 1 ? 1 : 1 + 2.4 * Math.pow(k - 1, 3) + 1.4 * Math.pow(k - 1, 2)); let k = 0; while (k < 1 && 13 * ease(k) < 9.2) k += 0.002; TL.LIE.shatter = TL.LIE.uncle + k * 1.1; }
   TL.wordAt = (t) => { for (const x of S) if (t >= x.t0 - 0.05 && t < x.t1 + 0.25) { let w = null; for (const ww of x.words) if (t >= ww[0]) w = ww; return w || x.words[0]; } return null; };
   TL.speaking = (t, i) => t >= S[i - 1].t0 && t <= S[i - 1].t1;
   TL.captions = []; S.forEach((x) => { TL.captions.push([x.t0, x.text]); TL.captions.push([x.t1 + 0.25, '']); });

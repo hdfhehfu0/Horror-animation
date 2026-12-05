@@ -52,7 +52,7 @@
   const lieLen = (t, t0, L, dur = 0.5, until = 1e9) => { if (t < t0 || t >= until) return 0; const k = U.clamp((t - t0) / dur); return L * (k >= 1 ? 1 : 1 + 2.4 * Math.pow(k - 1, 3) + 1.4 * Math.pow(k - 1, 2)); };
   function walk(c, ph, amp = 0.55) { const s = Math.sin(ph) * amp; c.legL.rotation.x = s; c.legR.rotation.x = -s; c.armL.rotation.x = -s * 0.9; c.armR.rotation.x = s * 0.9; c.p.position.y = (c.y || 0) + Math.abs(Math.cos(ph)) * 0.12; }
   function sit(c) { c.legL.rotation.x = c.legR.rotation.x = -Math.PI / 2; c.armL.rotation.x = c.armR.rotation.x = -0.5; }
-  function cross(c) { c.armL.rotation.set(-1.45, 0, -0.75); c.armR.rotation.set(-1.45, 0, 0.75); }
+  function cross(c) { c.armL.rotation.set(0, 0, -0.06); c.armR.rotation.set(0, 0, 0.06); }
   const talk = (c, on, t) => { c.mouth.scale.y = on ? 1 + 2.6 * Math.abs(Math.sin(t * 17) * Math.sin(t * 5.3)) : 1; };
 
   /* ---------------- the town ---------------- */
@@ -84,7 +84,7 @@
     box(5, 0.5, 140, '#e7e5e4', -8.5, 0.25, -10); box(5, 0.5, 140, '#e7e5e4', 8.5, 0.25, -10);
     const cols = ['#ff7ac6', '#5ab8ff', '#ffd23f', '#5ef0b4', '#ff9f43', '#b388ff', '#ff6b6b', '#3ddcff'], r = R(4); let i = 0;
     for (let z = 52; z > -40; z -= 13) for (const sx of [-1, 1]) { const w = 10 + r() * 2, h = 12 + Math.floor(r() * 3) * 4; building(sx * (11 + w / 2), z, w, h, 11, cols[i++ % cols.length]); }
-    for (let z = 46; z > -40; z -= 13) { tree(-6.8, z - 9, 0.7); tree(6.8, z - 3, 0.7); }
+    for (let z = 46; z > -40; z -= 13) { if (z - 9 > -36) tree(-6.8, z - 9, 0.7); tree(6.8, z - 3, 0.7); }
     box(50, 0.5, 44, '#f5efe6', 0, 0.25, -62);                                                   // the square
     for (let k = 0; k < 8; k++) box(50, 0.02, 0.3, '#e6dccb', 0, 0.51, -82 + k * 5.5);
     const tower = grp(0, 0, -78); C.tower = tower; box(9, 34, 9, '#ffe9c2', 0, 17, 0, tower); box(10, 1, 10, '#ffffff', 0, 30, 0, tower);
@@ -97,7 +97,7 @@
     cloud(-60, 70, -120, 1.6); cloud(50, 80, -160, 2); cloud(10, 90, -60, 1.4); cloud(-30, 60, 40, 1.2);
     // townspeople on both pavements
     const wr = R(9), hats = ['cap', 'bowler', 'none', 'top'], shirts = ['#ff8c1a', '#12d18e', '#9b5cff', '#ff4757', '#1eaaff', '#ffcc00', '#00d1c1', '#5865f2'];
-    C.walkers = []; for (let k = 0; k < 10; k++) { const sx = k % 2 ? 1 : -1; C.walkers.push(Object.assign(person({ x: sx * (8 + (wr() - 0.5) * 2), y: 0.5, z: 0, ry: sx > 0 ? Math.PI : 0, shirt: shirts[k % 8], pants: '#334155', skin: SKIN[k % 5], hat: hats[k % 4], hatCol: ['#1f2937', '#7c3aed', '#0f766e', '#b45309'][k % 4], hair: '#3b2416' }), { z0: 50 - wr() * 100, sp: (1.6 + wr()) * (sx > 0 ? -1 : 1), ph: wr() * 6 })); }
+    C.walkers = []; for (let k = 0; k < 10; k++) { const sx = k % 2 ? 1 : -1; C.walkers.push(Object.assign(person({ x: sx * (9.8 + (wr() - 0.5) * 0.4), y: 0.5, z: 0, ry: sx > 0 ? Math.PI : 0, shirt: shirts[k % 8], pants: '#334155', skin: SKIN[k % 5], hat: hats[k % 4], hatCol: ['#1f2937', '#7c3aed', '#0f766e', '#b45309'][k % 4], hair: '#3b2416' }), sx > 0 ? { z0: 36 + wr() * 30, sp: -(1.0 + wr() * 0.5), ph: wr() * 6 } : { z0: -34 + wr() * 30, sp: 1.0 + wr() * 0.5, ph: wr() * 6 })); }
     // the hook: a man on the pavement who fibs
     C.hookGuy = person({ x: -5.5, y: 0.25, z: 24, ry: 0.25, shirt: '#ff8c1a', pants: '#1e3a8a', skin: SKIN[3], hat: 'bowler', hatCol: '#5b3a29' });
     // the mailman, his dog, three mailboxes ahead of him
@@ -117,7 +117,7 @@
     // the mayor, the boy (the narrator) and the silent townspeople on the square
     C.mayor = person({ x: 0, y: 0.5, z: -56, ry: Math.PI, shirt: '#111827', pants: '#111827', skin: SKIN[3], hat: 'top', hatCol: '#111827', band: '#ffd60a', sash: '#e11d48' });
     C.me = person({ x: 7, y: 0.5, z: -70, ry: 0, shirt: '#2f6fd6', pants: '#334155', skin: SKIN[0], hat: 'cap', hatCol: '#ff3b3b' });
-    C.silent = [[-6.5, -47, 0.3], [-3.6, -47.5, -0.1], [11, -47, 0.2], [13.8, -47.5, -0.2], [4, -42, 0], [7, -42, 0.1]].map(([x, z, ry], k) => { const c = person({ x, y: 0.5, z, ry, shirt: shirts[(k + 2) % 8], pants: '#334155', skin: SKIN[(k + 1) % 5], hat: hats[(k + 1) % 4], hatCol: ['#1f2937', '#9a3412', '#1e3a8a', '#065f46'][k % 4], hair: '#2b1b10' }); cross(c); return c; });
+    C.silent = [[-6.6, -46.5, 0.15], [-3.3, -49.8, -0.1], [10.6, -46.5, 0.1], [13.9, -49.8, -0.15], [3.8, -41.5, 0.05], [7.1, -44.8, -0.05]].map(([x, z, ry], k) => { const c = person({ x, y: 0.5, z, ry, shirt: shirts[(k + 2) % 8], pants: '#334155', skin: SKIN[(k + 1) % 5], hat: hats[(k + 1) % 4], hatCol: ['#1f2937', '#9a3412', '#1e3a8a', '#065f46'][k % 4], hair: '#2b1b10' }); cross(c); return c; });
     C.debris = []; const dr = R(17); for (let k = 0; k < 26; k++) { const b = box(0.5 + dr() * 0.8, 0.5 + dr() * 0.8, 0.5 + dr() * 0.8, '#ffe9c2', 0, -50, -73.5); C.debris.push({ b, v: [(dr() - 0.5) * 18, 6 + dr() * 14, 4 + dr() * 10], w: [dr() * 8, dr() * 8] }); }
   }
   /* ---------------- the uncle's kitchen, and the house from outside ---------------- */
@@ -135,9 +135,15 @@
     C.uncle.armR.rotation.x = -1.9; box(0.15, 0.15, 1.6, '#cbd5e1', 0, -1.9, 0.7, C.uncle.armR);
     // outside: the house wall with the window, and the nose coming out of it
     const O = grp(X, 0, 100); box(60, 0.4, 60, '#7ee05a', 0, -0.2, 0, O); box(20, 12, 18, '#ffb6d9', 0, 6, 0, O); box(21, 0.8, 19, '#ff4d4d', 0, 12.4, 0, O);
-    const fw = grp(10.05, 4.6, -3.2, O); box(0.2, 3.4, 3.6, '#ffffff', 0, 0, 0, fw); box(0.25, 3, 3.1, '#1e3a5f', 0.02, 0, 0, fw);
+    const fw = grp(10.05, 4.6, -3.2, O); box(0.2, 3.5, 0.25, '#ffffff', 0.05, 0, -1.65, fw); box(0.2, 3.5, 0.25, '#ffffff', 0.05, 0, 1.65, fw); box(0.2, 0.25, 3.55, '#ffffff', 0.05, 1.65, 0, fw); box(0.2, 0.25, 3.55, '#ffffff', 0.05, -1.65, 0, fw);
+    box(0.1, 3.1, 3.1, '#141a24', -0.12, 0, 0, fw);                                                                   // the dark room behind
+    const gm = new THREE.MeshStandardMaterial({ color: '#cfefff', transparent: true, opacity: 0.8, roughness: 0.05, metalness: 0.3, emissive: '#9fdcff', emissiveIntensity: 0.25 });
+    C.pane = add(new THREE.BoxGeometry(0.06, 3.05, 3.05), gm, 0.02, 0, 0, fw); const gl = box(0.07, 0.5, 3.0, '#ffffff', 0.03, 0.6, 0, fw, true); gl.rotation.x = 0.6; C.paneGlint = gl;
+    C.flash = add(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthWrite: false }), 0.4, 0, 0, fw); C.flash.rotation.y = Math.PI / 2; C.flash.castShadow = false;
+    C.stuck = [[1.2, 1.2, 0.5], [-1.2, 1.25, -0.4], [1.3, -1.2, 0.9], [-1.25, -1.2, -0.7], [0, 1.35, 0.2], [1.35, 0.2, 1.2]].map(([y, z, r]) => { const b = add(new THREE.BoxGeometry(0.05, 0.7, 0.45), gm, 0.03, y, z, fw); b.rotation.x = r; b.visible = false; return b; });
     C.outNose = grp(10.1, 4.5, -3.2, O); const os = add(new THREE.BoxGeometry(1, 0.26, 0.26).translate(0.5, 0, 0), '#b8743e', 0, 0, 0, C.outNose); os.scale.x = 0.01; C.outShaft = os; C.outTip = add(new THREE.SphereGeometry(0.17, 16, 10), '#b8743e', 0, 0, 0, C.outNose);
-    C.shards = []; const r = R(5); for (let k = 0; k < 18; k++) C.shards.push({ b: box(0.25, 0.25, 0.04, '#cfefff', 0, -50, 0, O), v: [2 + r() * 8, (r() - 0.3) * 6, (r() - 0.5) * 8], o: [10.3, 4.6, -3.2] });
+    C.shards = []; const r = R(5), sm = new THREE.MeshStandardMaterial({ color: '#d6f3ff', transparent: true, opacity: 0.85, roughness: 0.05, metalness: 0.3, emissive: '#bfe9ff', emissiveIntensity: 0.35 });
+    for (let k = 0; k < 40; k++) { const b = add(new THREE.BoxGeometry(0.04, 0.15 + r() * 0.5, 0.15 + r() * 0.45), sm, 0, -50, 0, O); C.shards.push({ b, v: [3 + r() * 9, (r() - 0.25) * 6, (r() - 0.5) * 7], o: [10.25, 3.2 + r() * 2.8, -4.6 + r() * 2.8], w: [r() * 14, r() * 14, r() * 14], rest: 0.03 + r() * 0.03 }); }
     tree(14, 8, 1.2); tree(-12, 12, 1); cloud(10, 40, -30, 1.6);
   }
   /* ---------------- the barbershop ---------------- */
@@ -199,11 +205,12 @@
     aftermath: [V(22, 16, -42), V(0, 8, -68), V(40, 46, -22), V(0, 10, -70), 58],
   };
   function prepare(t) {
-    init();
+    init(); const me = C.me;
     const sh = TL.shotAt(t), k = U.easeInOut(sh.k), L = TL.LIE, morn = sh.name === 'morning' || sh.name.startsWith('face');
     scene.background = morn ? skyMorning : sky; key.color.set(morn ? '#ffd9a0' : '#fff4e0'); hemi.intensity = morn ? 1.2 : 1.35;
     const quiet = ['hook', 'mailman', 'mailNose', 'mailboxes', 'bus'].includes(sh.name);
-    for (const w of C.walkers) { w.p.visible = !quiet; const z = ((w.z0 + w.sp * t + 70) % 140 + 140) % 140 - 70; w.p.position.z = z; walk(w, t * 6 + w.ph); }
+    const onSquare = ['signWalk', 'sign', 'silent1', 'silent2', 'silent3', 'approach', 'ask', 'ofcourse', 'tower', 'aftermath'].includes(sh.name);
+    for (const w of C.walkers) { w.p.visible = !quiet && !onSquare; w.p.position.z = w.z0 + w.sp * t; walk(w, t * 5.2 * Math.abs(w.sp) + w.ph, 0.42); }
     // the hook
     C.hookGuy.p.visible = sh.name === 'hook' || sh.name === 'aerial'; talk(C.hookGuy, t > 1.9 && t < L.hook, t); setNose(C.hookGuy, lieLen(t, L.hook, 4.5, 0.45, L.morning));
     // the mailman: says he loves dogs, his nose sweeps down the pavement and knocks the mailboxes over
@@ -216,14 +223,21 @@
     talk(C.uncle, TL.speaking(t, 4), t); const ul = lieLen(t, L.uncle, 13, 1.1, L.morning); setNose(C.uncle, ul);
     const thru = U.clamp(ul - 8.3); C.glass.visible = !(t > L.uncle && t < L.morning && ul > 8.3);
     const outL = Math.max(0, ul - 9.2); C.outShaft.scale.x = Math.max(0.01, outL); C.outTip.position.x = outL; C.outNose.visible = outL > 0.05;
-    const tb = L.uncle + 0.65; C.shards.forEach((s) => { const d = t - tb; if (d < 0 || t > L.morning) { s.b.position.y = -50; return; } s.b.position.set(s.o[0] + s.v[0] * d, s.o[1] + s.v[1] * d - 9 * d * d, s.o[2] + s.v[2] * d); s.b.rotation.set(d * 7, d * 5, 0); if (s.b.position.y < 0.1) s.b.position.y = 0.1; });
+    const tb = L.shatter, broke = t >= tb && t < L.morning;
+    C.pane.visible = C.paneGlint.visible = !broke; C.stuck.forEach((b) => { b.visible = broke; }); C.flash.material.opacity = t >= tb && t < tb + 0.18 ? 0.75 * (1 - (t - tb) / 0.18) : 0;
+    C.shards.forEach((s) => { const d = t - tb; if (!broke) { s.b.position.y = -50; return; }
+      let y = s.o[1] + s.v[1] * d - 9.8 * d * d, landed = y <= s.rest; const dl = landed ? Math.max(0, (s.v[1] + Math.sqrt(s.v[1] * s.v[1] + 19.6 * (s.o[1] - s.rest))) / 9.8) : d;
+      s.b.position.set(s.o[0] + s.v[0] * dl, landed ? s.rest : y, s.o[2] + s.v[2] * dl); s.b.rotation.set(landed ? 0 : s.w[0] * d, s.w[1] * dl, landed ? Math.PI / 2 : s.w[2] * d); });
     // the barber: just a little trim
     talk(C.barber, TL.speaking(t, 6), t); C.scis.rotation.y = Math.sin(t * 14) * 0.2; C.pole.rotation.y = t * 1.5;
     setNose(C.barber, 0); setNose(C.barberOut, lieLen(t, L.barber, 18.5, 1.4, L.morning)); C.barberOut.nose.scale.set(1.8, 1.8, 1);
+    const from = (n) => t >= TL.shots.find((q) => q[1] === n)[0];
+    C.mayor.p.visible = from('signWalk'); me.p.visible = from('signWalk') && sh.name !== 'sign';
+    C.barberOut.p.visible = sh.name === 'bus'; C.mailman.p.visible = ['mailman', 'mailNose', 'mailboxes', 'faceMail', 'bus'].includes(sh.name); C.silent.forEach((c) => { c.p.visible = from('silent1'); });
     // the square: the boy walks to the sign, then to the mayor; the mayor's nose goes through the clock tower
-    const me = C.me;
     if (sh.name === 'signWalk') { me.p.position.set(-4 - 3.5 * sh.k, 0.5, -38 - 6 * sh.k); me.p.rotation.y = Math.PI + 0.45; walk(me, t * 7); }
-    else if (t < TL.shots[19][0]) { const a = U.clamp((t - TL.shots[18][0]) / 2.4); me.p.position.set(7 - 4.6 * a, 0.5, -70 + 8.5 * a); me.p.rotation.y = -0.35 * (1 - a); walk(me, t * 7, a < 1 ? 0.55 : 0); }
+    else if (t < TL.shots[18][0]) { me.p.position.set(-7.5, 0.5, -44); me.p.rotation.y = Math.PI + 0.45; walk(me, 0, 0); }
+    else if (t < TL.shots[19][0]) { const a = U.clamp((t - TL.shots[18][0]) / 2.4); me.p.position.set(7 - 4.6 * a, 0.5, -70 + 8.5 * a); me.p.rotation.y = -0.35 * (1 - a); walk(me, t * 7, a < 1 ? 0.5 : 0); }
     else { me.p.position.set(2.4, 0.5, -61.5); me.p.rotation.y = -0.2; walk(me, 0, 0); talk(me, TL.speaking(t, 14), t); me.p.rotation.x = t > L.mayor + 0.2 ? -0.18 * U.clamp((t - L.mayor - 0.2) / 0.3) : 0; }
     talk(C.mayor, TL.speaking(t, 15), t); const yl = lieLen(t, L.mayor, 34, 0.75); setNose(C.mayor, yl); C.mayor.nose.scale.set(1.7, 1.7, 1);
     C.mayor.head.rotation.y = -0.12;

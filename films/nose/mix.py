@@ -39,8 +39,9 @@ put(stretch(0.5), G['hook'], -13); put(stretch(1.8), G['mail'], -14); put(stretc
 for k, d in enumerate((0, 0.45, 0.85)): put(bark(), SH['mailman'][0] + 0.35 + d, -15)
 tt_ = np.arange(0, 3, 0.005); ml = lie_len(G['mail'] + tt_, G['mail'], 15, 2.0)
 for d, f0 in ((5, 430), (9, 390), (13, 470)): put(clang(f0), G['mail'] + tt_[np.argmax(ml >= d)], -14)
-tb = G['uncle'] + 0.65
-for k in range(14): put(band(noise(0.05), 3000, 9000) * np.exp(-tt(0.05) * 60), tb + rng.random() * 0.45, -13 - rng.random() * 6)
+tb = G['shatter']
+put(thump(0.25, 160), tb, -14)
+for k in range(26): put(band(noise(0.05), 3000, 9000) * np.exp(-tt(0.05) * 60), tb + rng.random() ** 2 * 0.7, -12 - rng.random() * 8)
 for k in range(8): put(band(noise(0.03), 2500, 7000) * np.exp(-tt(0.03) * 90), SH['barber'][0] + 0.3 + k * 0.33, -20)
 a2, b2 = SH['bus']; put(band(noise(b2 - a2), 40, 160) * env(int((b2 - a2) * SR), 0.2, 0.3), a2, -20)
 a2, b2 = SH['morning'][0], SH['signWalk'][0]
