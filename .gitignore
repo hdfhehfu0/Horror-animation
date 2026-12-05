@@ -39,3 +39,7 @@ films/nova/audio/narration.wav
 films/nova/audio/voice.wav
 films/nova/audio/voice_sfx.wav
 films/light/audio/*.wav
+
+# render.js writes these next to each video while it renders
+out/*.srt
+out/*-score.wav
