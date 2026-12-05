@@ -173,7 +173,7 @@
   };
   function prepare(t) {
     init();
-    const sh = TL.shotAt(t), k = U.easeInOut(sh.k), E = TL.EV, far = ['reveal', 'eraser', 'pullback'].includes(sh.name) && (sh.name !== 'pullback' || sh.k > 0.3);
+    const sh = TL.shotAt(t), k = U.easeInOut(sh.k), E = TL.EV, far = ['reveal', 'eraser', 'erased', 'pullback'].includes(sh.name) && (sh.name !== 'pullback' || sh.k > 0.3);
     scene.background = far ? new THREE.Color('#e8c99a') : sky; scene.fog.near = far ? 5000 : 110; scene.fog.far = far ? 20000 : 320;
     const dim = U.clamp((t - E.hand) / 1.2) * (far ? 0.4 : 1); key.intensity = 2.6 * (1 - 0.45 * dim); hemi.intensity = 1.35 * (1 - 0.3 * dim);
     const sc = far || sh.name === 'erased' ? 900 : 45; Object.assign(key.shadow.camera, { left: -sc, right: sc, top: sc, bottom: -sc, near: 1, far: far ? 6000 : 300 }); key.shadow.camera.updateProjectionMatrix();
