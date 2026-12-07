@@ -6,7 +6,7 @@
 (function (g) {
   'use strict';
   const Z = g.QZ;
-  const TL = { W: 1080, H: 1920, FPS: 30, DURATION: Z.dur, TITLE: 'Guess the flag: game show', SLUG: 'flag-quiz-show-1', POSTER: Z.qs[2].rev + 0.5 };
+  const TL = { W: 1080, H: 1920, FPS: 30, DURATION: Z.dur, TITLE: 'Guess the flag: game show', SLUG: `flag-quiz-show-${Z.part || 1}`, POSTER: Z.qs[2].rev + 0.5 };
   TL.Z = Z; TL.Q = Z.qs; TL.HOOK = Z.intro[1];
   TL.LEVELS = [['EASY', '#22c55e', ['#0ea5a4', '#22c55e']], ['MEDIUM', '#3b82f6', ['#4f46e5', '#0ea5e9']], ['HARD', '#f97316', ['#ea580c', '#f59e0b']], ['IMPOSSIBLE', '#ef4444', ['#be123c', '#7c3aed']]];
   TL.qAt = (t) => { const i = Z.qs.findIndex((q) => t >= q.t0 && t < q.t1); return i < 0 ? null : { i, q: Z.qs[i], lt: t - Z.qs[i].t0 }; };

@@ -42,7 +42,7 @@
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
     const qa = TL.qAt(t);
     if (t < Z.intro[1]) {                                                             // the intro
-      backdrop(c, t, ['#7c3aed', '#ec4899']); header(c, '', '10 FLAGS', '#7c3aed');
+      backdrop(c, t, ['#7c3aed', '#ec4899']); header(c, '', (Z.part || 1) > 1 ? `PART ${Z.part}` : '10 FLAGS', '#7c3aed');
       const k = U.backOut(U.clamp(t / 0.4)); c.save(); c.translate(W / 2, 900); c.scale(k, k);
       text(c, 'CAN YOU NAME', 0, -70, `900 96px ${DISP}`, '#ffffff', { stroke: 12 }); text(c, 'ALL 10?', 0, 50, `900 140px ${DISP}`, '#fde047', { stroke: 14 }); c.restore();
       const k2 = U.clamp((t - 1.2) / 0.3); if (k2 > 0) { c.save(); c.globalAlpha = k2; text(c, 'ONLY 1% GET THEM ALL', W / 2, 1150, `900 54px ${DISP}`, '#ffffff', { stroke: 10 }); c.restore(); }
@@ -72,6 +72,7 @@
         rbox(c, 160, y, W - 320, 104, 26, 'rgba(255,255,255,0.18)', 'rgba(255,255,255,0.5)', 4);
         text(c, n, 280, y + 54, `900 54px ${DISP}`, col, { blur: 0 }); text(c, l, 400, y + 54, `900 50px ${DISP}`, '#ffffff', { align: 'left', blur: 0 }); c.restore(); });
       const a2 = U.clamp((e - 1.2) / 0.3); if (a2 > 0) { c.save(); c.globalAlpha = a2; rbox(c, 200, 1480, W - 400, 110, 55, '#ffffff'); text(c, 'COMMENT YOUR SCORE', W / 2, 1536, `900 48px ${DISP}`, '#7c3aed', { blur: 0 }); c.restore(); }
+      const a3 = U.clamp((e - 1.6) / 0.3); if (a3 > 0 && (Z.part || 1) < 7) { c.save(); c.globalAlpha = a3; text(c, `FOLLOW FOR PART ${(Z.part || 1) + 1}`, W / 2, 1650, `800 38px ${SANS}`, 'rgba(255,255,255,0.9)', { blur: 0 }); c.restore(); }
     }
     c.restore();
   }
