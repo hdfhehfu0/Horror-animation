@@ -106,6 +106,7 @@
     congo: [2 / 3, (c, w, h) => { poly(c, [[0, 0], [w, 0], [0, h]], '#009543'); poly(c, [[w, 0], [w, h], [0, h]], '#DC241F'); diag(c, w, h, 0.33 * h, '#FBDE4A'); }],
     niger: [6 / 7, (c, w, h) => { hz(c, w, h, ['#E05206', '#FFFFFF', '#0DB02B']); disc(c, w / 2, h / 2, 0.125 * h, '#E05206'); }],
     costarica: [3 / 5, (c, w, h) => hzw(c, w, h, [['#002B7F', 1], ['#FFFFFF', 1], ['#CE1126', 2], ['#FFFFFF', 1], ['#002B7F', 1]])],
+    palau: [5 / 8, (c, w, h) => { c.fillStyle = '#4AADD6'; c.fillRect(0, 0, w, h); disc(c, w * 0.44, h / 2, h * 0.3, '#FFDE00'); }],
     ivorycoast: [2 / 3, (c, w, h) => vt(c, w, h, ['#F77F00', '#FFFFFF', '#009E60'])],
   };
   const flagCache = {};
@@ -269,5 +270,6 @@
     }
     ctx.restore();
   }
+  g.QuizFlags = { FLAGS, flagCanvas, wavingFlag };              // shared with the other quiz styles
   g.Film = { render };
 })(window);
