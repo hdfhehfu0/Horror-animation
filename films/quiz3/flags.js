@@ -159,7 +159,7 @@
       poly(c, [[1.7 * u, h / 2], [w / 2, 1.7 * u], [w - 1.7 * u, h / 2], [w / 2, h - 1.7 * u]], '#FFDF00');
       const r = 3.5 * u; disc(c, w / 2, h / 2, r, '#002776');
       c.save(); c.beginPath(); c.arc(w / 2, h / 2, r, 0, PI * 2); c.clip();               // the white band across the globe, and its stars
-      c.lineWidth = 0.5 * u; c.strokeStyle = '#FFFFFF'; c.beginPath(); c.arc(w / 2 - 2 * u, h / 2 + 12 * u, 8.5 * u * 1.02 + 3.5 * u, -PI * 0.43, -PI * 0.16); c.stroke();
+      c.lineWidth = 0.55 * u; c.strokeStyle = '#FFFFFF'; c.beginPath(); c.arc(w / 2 - 2 * u, h / 2 + 12 * u, 12 * u, 0, PI * 2); c.stroke();
       const R0 = ((s) => () => ((s = (s * 16807) % 2147483647) / 2147483647))(7);
       for (let k = 0; k < 26; k++) { const a = PI * (0.12 + R0() * 0.76), d = r * (0.35 + R0() * 0.55); star(c, w / 2 + Math.cos(a) * d, h / 2 + Math.sin(a) * d * 0.85 + u * 0.2, u * (0.08 + R0() * 0.1), '#FFFFFF'); }
       star(c, w / 2 + r * 0.45, h / 2 - r * 0.42, u * 0.12, '#FFFFFF'); c.restore();
