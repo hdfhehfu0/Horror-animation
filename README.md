@@ -154,3 +154,22 @@ parking/render.js     headless Chrome -> ffmpeg, two-pass loudness normalisation
 
 Crashes are not scripted: each attempt is simulated, and the first frame where the car's outline touches anything becomes the crash.
 To change an attempt, edit its legs in `episodes.js` (`to: [x, y, headingDeg]`, `dir: -1` to reverse, `v` speed in m/s).
+
+---
+
+# Name outro (glitch font-cycle)
+
+A 4.9 s glitch logo outro for the name **guii1ltyy**: the name flickers through ~50 typefaces (blackletter, brush, graffiti,
+mono, neon, barcode…) with bloom, white flashes, slice glitches, motion smears, a floor reflection, a datamosh finish and a
+closing white iris, over an original dark phonk-style soundtrack (808 slides, cowbell, impacts on every flash, glitch ticks on every cut).
+
+- `out/outro/guii1ltyy-outro.mp4`: 1080x1920 (9:16)
+- `out/outro/guii1ltyy-outro-crop.mp4`: 1080x1158, the same framing as the reference clip
+
+```bash
+node outro/render.js                  # guii1ltyy
+node outro/render.js --name another   # any other name
+```
+
+Preview: open `outro/index.html` (add `?name=...`). The cut list (one line per shot: font, size, bloom, glitch, flash…) is `S` in `outro/outro.js`,
+the soundtrack is `outro/audio.py`, and the fonts (SIL OFL, from Google Fonts) are in `outro/fonts/`.

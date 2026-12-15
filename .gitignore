@@ -8,3 +8,5 @@ audio/voice_sfx.wav
 films/motel/audio/voice_sfx.wav
 out/parking/*.wav
 out/parking/*.json
+out/outro/*.wav
+out/outro/*.json

@@ -1,0 +1,55 @@
+@font-face { font-family: 'UnifrakturMaguntia'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/UnifrakturMaguntia.woff2) format('woff2'); }
+@font-face { font-family: 'Pirata One'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/PirataOne.woff2) format('woff2'); }
+@font-face { font-family: 'Cinzel Decorative'; font-style: normal; font-weight: 900; font-display: block; src: url(fonts/CinzelDecorative.woff2) format('woff2'); }
+@font-face { font-family: 'Creepster'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Creepster.woff2) format('woff2'); }
+@font-face { font-family: 'Nosifer'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Nosifer.woff2) format('woff2'); }
+@font-face { font-family: 'Bungee'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Bungee.woff2) format('woff2'); }
+@font-face { font-family: 'Monoton'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Monoton.woff2) format('woff2'); }
+@font-face { font-family: 'Rubik Glitch'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/RubikGlitch.woff2) format('woff2'); }
+@font-face { font-family: 'Rubik Wet Paint'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/RubikWetPaint.woff2) format('woff2'); }
+@font-face { font-family: 'Rubik Distressed'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/RubikDistressed.woff2) format('woff2'); }
+@font-face { font-family: 'Permanent Marker'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/PermanentMarker.woff2) format('woff2'); }
+@font-face { font-family: 'Bebas Neue'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/BebasNeue.woff2) format('woff2'); }
+@font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Anton.woff2) format('woff2'); }
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 900; font-display: block; src: url(fonts/Orbitron.woff2) format('woff2'); }
+@font-face { font-family: 'Audiowide'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Audiowide.woff2) format('woff2'); }
+@font-face { font-family: 'Righteous'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Righteous.woff2) format('woff2'); }
+@font-face { font-family: 'Press Start 2P'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/PressStart2P.woff2) format('woff2'); }
+@font-face { font-family: 'Major Mono Display'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/MajorMonoDisplay.woff2) format('woff2'); }
+@font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 700; font-display: block; src: url(fonts/SpaceMono.woff2) format('woff2'); }
+@font-face { font-family: 'Metal Mania'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/MetalMania.woff2) format('woff2'); }
+@font-face { font-family: 'New Rocker'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/NewRocker.woff2) format('woff2'); }
+@font-face { font-family: 'Fruktur'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Fruktur.woff2) format('woff2'); }
+@font-face { font-family: 'Rubik Burned'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/RubikBurned.woff2) format('woff2'); }
+@font-face { font-family: 'Bangers'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Bangers.woff2) format('woff2'); }
+@font-face { font-family: 'Black Ops One'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/BlackOpsOne.woff2) format('woff2'); }
+@font-face { font-family: 'Faster One'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/FasterOne.woff2) format('woff2'); }
+@font-face { font-family: 'Megrim'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Megrim.woff2) format('woff2'); }
+@font-face { font-family: 'Rampart One'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/RampartOne.woff2) format('woff2'); }
+@font-face { font-family: 'Zen Dots'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/ZenDots.woff2) format('woff2'); }
+@font-face { font-family: 'Michroma'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Michroma.woff2) format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 900; font-display: block; src: url(fonts/PlayfairDisplay.woff2) format('woff2'); }
+@font-face { font-family: 'Pinyon Script'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/PinyonScript.woff2) format('woff2'); }
+@font-face { font-family: 'Rock Salt'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/RockSalt.woff2) format('woff2'); }
+@font-face { font-family: 'Sedgwick Ave Display'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/SedgwickAveDisplay.woff2) format('woff2'); }
+@font-face { font-family: 'Londrina Sketch'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/LondrinaSketch.woff2) format('woff2'); }
+@font-face { font-family: 'Bungee Outline'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/BungeeOutline.woff2) format('woff2'); }
+@font-face { font-family: 'Bungee Shade'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/BungeeShade.woff2) format('woff2'); }
+@font-face { font-family: 'Libre Barcode 39'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/LibreBarcode39.woff2) format('woff2'); }
+@font-face { font-family: 'Wallpoet'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Wallpoet.woff2) format('woff2'); }
+@font-face { font-family: 'Syne Mono'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/SyneMono.woff2) format('woff2'); }
+@font-face { font-family: 'Boldonse'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Boldonse.woff2) format('woff2'); }
+@font-face { font-family: 'Rubik Microbe'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/RubikMicrobe.woff2) format('woff2'); }
+@font-face { font-family: 'Jacquard 12'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Jacquard12.woff2) format('woff2'); }
+@font-face { font-family: 'Tilt Warp'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/TiltWarp.woff2) format('woff2'); }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 900; font-display: block; src: url(fonts/Unbounded.woff2) format('woff2'); }
+@font-face { font-family: 'Archivo Black'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/ArchivoBlack.woff2) format('woff2'); }
+@font-face { font-family: 'Six Caps'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/SixCaps.woff2) format('woff2'); }
+@font-face { font-family: 'Smooch Sans'; font-style: normal; font-weight: 900; font-display: block; src: url(fonts/SmoochSans.woff2) format('woff2'); }
+@font-face { font-family: 'Grenze Gotisch'; font-style: normal; font-weight: 900; font-display: block; src: url(fonts/GrenzeGotisch.woff2) format('woff2'); }
+@font-face { font-family: 'Lacquer'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/Lacquer.woff2) format('woff2'); }
+@font-face { font-family: 'Bowlby One SC'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/BowlbyOneSC.woff2) format('woff2'); }
+@font-face { font-family: 'Comfortaa'; font-style: normal; font-weight: 300; font-display: block; src: url(fonts/Comfortaa.woff2) format('woff2'); }
+@font-face { font-family: 'Josefin Sans'; font-style: normal; font-weight: 100; font-display: block; src: url(fonts/JosefinSans.woff2) format('woff2'); }
+@font-face { font-family: 'Poiret One'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/PoiretOne.woff2) format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: italic; font-weight: 900; font-display: block; src: url(fonts/Montserrat.woff2) format('woff2'); }
