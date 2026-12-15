@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parking Puzzles</title>
+<style>
+  html,body{margin:0;background:#0d0f14;color:#fff;font-family:Inter,system-ui,sans-serif}
+  body.render{overflow:hidden}
+  .wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px}
+  canvas{height:min(86vh,1920px);aspect-ratio:9/16;background:#000;border-radius:12px}
+  body.render canvas{height:1920px;width:1080px;border-radius:0}
+  body.render .ui{display:none}
+  .ui{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  button{background:#22262f;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+  button.on{background:#e3262f}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ui" id="eps"></div>
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div class="ui"><button id="play">Play / pause</button><span id="time"></span></div>
+</div>
+<script src="sim.js"></script>
+<script src="episodes.js"></script>
+<script src="draw.js"></script>
+<script>
+(function () {
+  const q = new URLSearchParams(location.search);
+  if (q.get('render')) document.body.classList.add('render');
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  let ep, comp, k = 0, playing = false, last = 0;
+  function load(id) {
+    ep = EPISODES.find((e) => e.id === +id); comp = PSIM.compose(ep); k = 0;
+    document.querySelectorAll('#eps button').forEach((b) => b.classList.toggle('on', +b.dataset.id === ep.id));
+    draw();
+  }
+  function draw() { PDRAW.frame(ctx, ep, comp, k); document.getElementById('time').textContent = (k / 30).toFixed(2) + ' / ' + comp.duration.toFixed(2) + ' s'; }
+  EPISODES.forEach((e) => { const b = document.createElement('button'); b.textContent = e.id + '. ' + e.title; b.dataset.id = e.id; b.onclick = () => load(e.id); document.getElementById('eps').appendChild(b); });
+  document.getElementById('play').onclick = () => { playing = !playing; last = performance.now(); if (playing) requestAnimationFrame(tick); };
+  function tick(now) { if (!playing) return; k += Math.round((now - last) / (1000 / 30)) ? 1 : 0; last = now; if (k >= comp.frames.length) k = 0; draw(); requestAnimationFrame(tick); }
+  document.fonts.load('900 40px Inter').then(() => load(q.get('ep') || 1));
+  // hooks for render.js
+  window.PK = {
+    ready: document.fonts.ready,
+    load: (id) => { load(id); return { slug: ep.slug, frames: comp.frames.length, duration: comp.duration, events: comp.events, tel: comp.tel }; },
+    frameJPEG: (kk, qual) => { k = kk; PDRAW.frame(ctx, ep, comp, k); return cv.toDataURL('image/jpeg', qual || 0.92); },
+  };
+})();
+</script>
+</body>
+</html>

@@ -119,3 +119,38 @@ python3 tools/align_narration.py films/motel/audio/raw/narr_a.mp3 films/motel/au
 python3 films/motel/mix.py
 node render.js --page motel.html
 ```
+
+---
+
+# Parking Puzzles (five shorts)
+
+Five original 9:16 top-down driving shorts (17–25 s each), in the style of "can you park it?" puzzle videos:
+the car tries, crashes (red ✕, sparks, buzzer), **rewinds**, tries again and finally makes it (green ✓, "PERFECT!").
+A steering wheel bottom-left turns with the front wheels, with a D/R gear indicator. Every picture is drawn in code and every sound is synthesised.
+
+| File | Episode | What happens |
+|---|---|---|
+| `out/parking/ep1-parallel-park.mp4` | Parallel parking | between two police cars and the taxis: hits the taxi, then the police car, then parks |
+| `out/parking/ep2-narrow-road.mp4` | Who goes first? | a road with two narrow sections: head-on crash, rewind, wait at the give-way line, go when it's your priority |
+| `out/parking/ep3-red-vs-blue.mp4` | Red or blue? | two cars, two spots, drawn trails: red drives in forwards, blue reverses in. "Which car is you?" |
+| `out/parking/ep4-garage.mp4` | Reverse into the garage | turns too early (jamb), too late (other jamb), then straight in |
+| `out/parking/ep5-dead-end.mp4` | Turn around | a dead end: the U-turn fails, the three-point turn works |
+
+Open `parking/index.html` to preview any episode in the browser, or render them all:
+
+```bash
+node parking/render.js        # all five -> out/parking/*.mp4 (1080x1920, 30 fps, H.264 + AAC, -14 LUFS)
+node parking/render.js 3      # just episode 3
+```
+
+```
+parking/sim.js        cars driven along Hermite "legs" from the rear axle; collision (SAT), takes, rewinds, edit
+parking/episodes.js   the five layouts, the cars' paths for each attempt, and the edit (take / rewind / end card)
+parking/draw.js       scenes, cars, HUD, ✕ / ✓, sparks, confetti, rewind effect, end cards
+parking/audio.py      music loop + SFX from the event list: engine, screech, crash, buzzer, tape rewind,
+                      parking-sensor beeps, gear clunks, horn, success chime, whooshes
+parking/render.js     headless Chrome -> ffmpeg, two-pass loudness normalisation
+```
+
+Crashes are not scripted: each attempt is simulated, and the first frame where the car's outline touches anything becomes the crash.
+To change an attempt, edit its legs in `episodes.js` (`to: [x, y, headingDeg]`, `dir: -1` to reverse, `v` speed in m/s).
