@@ -173,6 +173,13 @@ def main(src, dst):
             put(fx, stutter((b - a + 1) / fps, a), ta, 0.35, 0.2)
         if s.get('lines'):
             put(fx, stutter((b - a + 1) / fps * 0.6, a + 3) * 0.6, ta, 0.25, -0.3)
+    # dots version: a tiny crackle for each bigger speck, panned to where it pops up
+    for f, rad, x in js.get('dots', []):
+        if rad < 4.5: continue
+        r = np.random.default_rng(int(f * 1000 + x))
+        d = 0.004 + r.random() * 0.006
+        c = noise(int(d * SR), 2500, 14000) * np.exp(-T(d) / (d / 4))
+        put(fx, c, f / fps + r.random() / fps, 0.06 + 0.03 * rad / 10, (x / 1080) * 1.6 - 0.8)
     # reverse swell into the reveal of the gothic name and into the final flash
     acc = np.zeros((N, 2))
     put(fx, reverse_swell(0.45), 88 / fps - 0.45, 0.35)

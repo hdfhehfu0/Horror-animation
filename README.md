@@ -165,11 +165,15 @@ closing white iris, over an original dark phonk-style soundtrack (808 slides, co
 
 - `out/outro/guii1ltyy-outro.mp4`: 1080x1920 (9:16)
 - `out/outro/guii1ltyy-outro-crop.mp4`: 1080x1158, the same framing as the reference clip
+- `out/outro/guii1ltyy-outro-dots.mp4` / `-dots-crop.mp4`: the same outro with flashing white specks all over the
+  screen (a burst right after every white flash, more on the glitch hits, a light dusting at the end), each bigger
+  speck with a tiny crackle panned to where it pops up
 
 ```bash
 node outro/render.js                  # guii1ltyy
-node outro/render.js --name another   # any other name
+node outro/render.js --dots           # flashing-dots version
+node outro/render.js --name another   # any other name (combine with --dots)
 ```
 
-Preview: open `outro/index.html` (add `?name=...`). The cut list (one line per shot: font, size, bloom, glitch, flash…) is `S` in `outro/outro.js`,
+Preview: open `outro/index.html` (add `?name=...`, and `&dots=1` for the dots layer). The cut list (one line per shot: font, size, bloom, glitch, flash…) is `S` in `outro/outro.js`,
 the soundtrack is `outro/audio.py`, and the fonts (SIL OFL, from Google Fonts) are in `outro/fonts/`.

@@ -5,7 +5,9 @@
 (function (root) {
   'use strict';
   const W = 1080, H = 1920, FPS = 30, CY = 930;
-  const NAME = (new URLSearchParams(location.search).get('name')) || 'guii1ltyy';
+  const QS = new URLSearchParams(location.search);
+  const NAME = QS.get('name') || 'guii1ltyy';
+  const DOTS = QS.get('dots') === '1';      // the version with flashing dots all over the screen
   const variants = { l: NAME.toLowerCase(), u: NAME.toUpperCase(), t: NAME.charAt(0).toUpperCase() + NAME.slice(1).toLowerCase() };
 
   function rng(seed) { let s = (seed * 2654435761) >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
@@ -88,6 +90,57 @@
   ];
   const DUR = 148;
   const spec = (f) => { for (const [a, b, s] of S) if (f >= a && f <= b) return { ...s, f0: a, f1: b }; return { a: 0 }; };
+
+  // ------------------------------------------------------------------ flashing dots (dots version)
+  // Little white specks that pop up all over the frame for 1-3 frames each: a few on every frame,
+  // bursts right after each white flash and on the blow-outs, and a slow dusting at the very end.
+  const DOT_LIST = (() => {
+    const out = [], r = rng(4242);
+    for (let f = 0; f < DUR; f++) {
+      const s = spec(f), prev = spec(f - 1);
+      let n;
+      if (s.flash === 'full' || s.flash === 'bottom') n = 0;
+      else if (prev.flash && !s.flash) n = 26;                       // right after a flash
+      else if (s.dust) n = f % 2 ? 0 : (f < 140 ? 2 : 1);
+      else if (s.flash === 'oval' || s.flash === 'dim') n = 6;
+      else if (s.blob || s.mosh || s.debris) n = 9;
+      else if (s.lines || s.a === 0) n = 3;
+      else n = 5;
+      for (let i = 0; i < n; i++) {
+        const u = r();
+        out.push({
+          f, life: u < 0.6 ? 1 : u < 0.9 ? 2 : 3,
+          x: 24 + r() * (W - 48), y: 70 + r() * (H - 140),
+          rad: 2 + Math.pow(r(), 2.2) * 8, b: 0.6 + r() * 0.4,
+          shape: (r() * 4) | 0, ang: r() * Math.PI, seed: (r() * 1e6) | 0,
+        });
+      }
+    }
+    return out;
+  })();
+  function drawDots(ctx, f) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (const d of DOT_LIST) {
+      const age = f - d.f;
+      if (age < 0 || age >= d.life) continue;
+      const a = d.b * (age === 0 ? 1 : age === 1 ? 0.6 : 0.3), R = d.rad;
+      // tight glow, so it reads as a hot speck rather than a soft bokeh ball
+      const g = ctx.createRadialGradient(d.x, d.y, R * 0.6, d.x, d.y, R * 2.6);
+      g.addColorStop(0, `rgba(215,238,255,${0.5 * a})`); g.addColorStop(0.45, `rgba(190,220,255,${0.12 * a})`); g.addColorStop(1, 'rgba(160,200,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(d.x - R * 3, d.y - R * 3, R * 6, R * 6);
+      // the speck: a little irregular blob
+      ctx.fillStyle = `rgba(245,250,255,${a})`;
+      ctx.translate(d.x, d.y); ctx.rotate(d.ang);
+      ctx.beginPath();
+      if (d.shape === 0) ctx.arc(0, 0, R, 0, 7);
+      else if (d.shape === 1) ctx.ellipse(0, 0, R * 1.6, R * 0.7, 0, 0, 7);
+      else if (d.shape === 2) { ctx.arc(0, 0, R, 0, 7); ctx.moveTo(R * 1.5 + R * 0.55, 0); ctx.arc(R * 1.5, 0, R * 0.55, 0, 7); }
+      else { ctx.moveTo(-R, -R * 0.6); ctx.lineTo(R * 1.1, -R * 0.9); ctx.lineTo(R * 0.7, R * 0.8); ctx.lineTo(-R * 0.9, R * 0.5); ctx.closePath(); }
+      ctx.fill();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+    ctx.restore();
+  }
 
   // ------------------------------------------------------------------ helpers
   const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -266,6 +319,7 @@
       if (f >= 16 && f <= 17) { ctx.fillStyle = 'rgba(200,220,255,0.18)'; ctx.fillRect(538, CY - 200, 3, 400); }
       ctx.globalCompositeOperation = 'source-over';
     }
+    if (DOTS) drawDots(ctx, f);
     // flashes
     if (s.flash === 'full') {
       ctx.fillStyle = `rgba(250,252,255,${s.fa})`; ctx.fillRect(0, 0, W, H);
@@ -298,5 +352,5 @@
     ctx.restore();
   }
 
-  root.OUTRO = { W, H, FPS, DUR, render, NAME, S };
+  root.OUTRO = { W, H, FPS, DUR, render, NAME, S, DOTS, DOT_LIST };
 })(window);
